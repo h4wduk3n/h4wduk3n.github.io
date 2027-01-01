@@ -5,6 +5,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="author" content="H4wduk3n">
   <title>4th &amp; 64</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
@@ -238,6 +239,44 @@
     .rep-card { border-radius: 0; background: var(--navy); border: 3px solid #fff; box-shadow: 6px 6px 0 var(--red); }
     #repHead { color: var(--gold); }
     @media (max-height: 640px) and (max-aspect-ratio: 1/1) { #playbookOverlay .play-card canvas { max-height: 7vh; } #pbLast { display: none; } }
+    /* v62: one font everywhere; flat play screen (no drop shadows or glows) */
+    body, #gameRoot *, #tunePanel, #tunePanel *, #tuneBtn { font-family: var(--k) !important; font-style: italic; }
+    #gameRoot :is(#topHud *, .hbtn, .m-btn, .sp-btn, .play-card, .play-card canvas, .rep-card, .pb-title, .pb-tag, #repHead, #cadenceBanner, #kickMeterBox, #kmNeedle, .km-bar, #errBanner, .nes-btn, #analogBase, #analogKnob, #pauseModal h2, select) { box-shadow: none !important; text-shadow: none !important; border-radius: 0; }
+    #gameRoot :is(.stam-trk, .rep-prog-trk, .play-type, .tm-dot) { border-radius: 0; }
+    #gameRoot :is(.nes-btn, #analogBase, #analogKnob) { border-radius: 50%; }
+    #gameRoot .play-card.kb-focus { box-shadow: none !important; outline: 3px solid var(--gold); transform: none; }
+    #gameRoot .nav-focus { box-shadow: none !important; }
+    #gameRoot :is(#cadenceBanner, #kickMeterBox) { background: var(--navy); border: 3px solid #fff; color: var(--gold); }
+    #gameRoot :is(.nes-btn, #analogKnob) { background: var(--navy); border: 3px solid #fff; }
+    #gameRoot #btnTecmoA { background: var(--red); } #gameRoot :is(#btnTecmoB, #btnTecmoC, .nes-btn.juke) { background: var(--blue); }
+    #gameRoot #analogKnob { background: #fff; }
+    #gameRoot #analogBase { background: rgba(10,18,64,.55); }
+    #gameRoot .nes-btn:is(:active, .active) { background: var(--gold); color: var(--navy); }
+    #gameRoot :is(#helpModal, #teamModal, #statModal) { background: var(--navy); }
+    #gameRoot :is(#helpModal, #teamModal, #statModal) h3 { color: var(--gold); border-bottom: 3px solid var(--red); }
+    #tunePanel { background: var(--navy) !important; border-top: 3px solid var(--gold) !important; }
+    #tunePanel button, #tunePanel select, #tuneBtn { border-radius: 0 !important; box-shadow: none !important; }
+    #tunePanel button { background: var(--blue) !important; border: 2px solid #fff !important; color: #fff !important; }
+    #tunePanel button.on { background: var(--gold) !important; color: var(--navy) !important; }
+    #gameRoot :is(#teamModal, #statModal) :is(canvas, select) { border-radius: 0; }
+    #tuneBtn { background: var(--navy) !important; border: 2px solid #fff !important; color: var(--gold) !important; }
+    /* bigger screens (PC, TV): scale the play screen up */
+    @media (min-width: 900px) and (min-height: 600px) {
+      #topHud, #replayOverlay .rep-card, #cadenceBanner { zoom: 1.35; }
+      #playbookOverlay .pb-grid { max-width: 1100px; gap: 10px; }
+      #pauseModal.open { grid-template-columns: repeat(2, minmax(0, 320px)); gap: 14px; } #pauseModal .m-btn { font-size: 17px; padding: 17px; }
+      #playbookOverlay .play-card canvas { height: 82px; }
+      #playbookOverlay .play-name { font-size: 15px; } #playbookOverlay .pb-title { font-size: 26px; } #playbookOverlay :is(.pb-tag, .play-type) { font-size: 12px; }
+    }
+    @media (min-width: 1200px) and (min-height: 760px) { #topHud, #replayOverlay .rep-card, #cadenceBanner { zoom: 1.6; } }
+    /* v66: between plays, the call goes straight across the field with no card */
+    #replayOverlay.flash { justify-content: flex-start; padding-top: 24vh; }
+    #gameRoot #replayOverlay.flash .rep-card { max-width: none; background: none; border: 0; box-shadow: none !important; padding: 0; }
+    #replayOverlay.flash :is(#repTag, #repHint, .rep-prog-trk) { display: none; }
+    #gameRoot #replayOverlay.flash :is(#repHead, #repSub) { text-shadow: -2px -2px 0 var(--navy), 2px -2px 0 var(--navy), -2px 2px 0 var(--navy), 2px 2px 0 var(--navy), 0 3px 0 var(--navy), 0 -3px 0 var(--navy), 3px 0 0 var(--navy), -3px 0 0 var(--navy) !important; }
+    #replayOverlay.flash #repHead { font-size: clamp(34px, 11vmin, 76px); color: var(--gold); }
+    #replayOverlay.flash #repSub { font-size: clamp(15px, 4.5vmin, 30px); color: #fff; margin-top: 2px; }
+    .logo .by { margin-top: 8px; font-size: clamp(11px, 2.6vmin, 16px); letter-spacing: .18em; color: #fff; text-shadow: 2px 2px 0 var(--navy); }
 </style>
 </head>
 <body>
@@ -284,7 +323,7 @@
     <!-- Title screen: main menu, then team select, over the live field -->
     <div id="titleOverlay">
       <div id="scrMain" class="scr">
-        <div class="logo"><h1>4TH &amp; 64</h1><p>ARCADE FOOTBALL</p></div>
+        <div class="logo"><h1>4TH &amp; 64</h1><p>ARCADE FOOTBALL</p><div class="by">CREATED BY H4WDUK3N</div></div>
         <div class="menu">
           <button id="btnExhibition" type="button" class="mi pri">EXHIBITION</button>
           <button type="button" class="mi" disabled>SEASON <small>SOON</small></button>
@@ -302,17 +341,20 @@
             <canvas id="awayPic" width="240" height="270"></canvas>
             <div class="tc-name"><div id="awayCity"></div><div id="awayName"></div></div>
             <div class="tc-nav"><button id="awayPrev" type="button" class="tm-nav" aria-label="Previous away team">◀</button><button id="awayNext" type="button" class="tm-nav" aria-label="Next away team">▶</button></div>
+            <button id="awayKit" type="button" class="opt-btn">UNIFORM</button>
           </div>
           <div class="tc home">
             <div class="tc-head"><span>HOME</span><span id="homeCtrlTag">CPU</span></div>
             <canvas id="homePic" width="240" height="270"></canvas>
             <div class="tc-name"><div id="homeCity"></div><div id="homeName"></div></div>
             <div class="tc-nav"><button id="homePrev" type="button" class="tm-nav" aria-label="Previous home team">◀</button><button id="homeNext" type="button" class="tm-nav" aria-label="Next home team">▶</button></div>
+            <button id="homeKit" type="button" class="opt-btn">UNIFORM</button>
           </div>
         </div>
         <div class="side">
           <div id="ratings"></div>
           <div class="opt-row">
+            <button id="btnSide" type="button" class="opt-btn"></button>
             <button id="btnModeToggle" type="button" class="opt-btn"></button>
             <button id="btnQtrLen" type="button" class="opt-btn"></button>
             <button id="btnPlayClockOpt" type="button" class="opt-btn">PLAY CLOCK: OFF</button>
@@ -472,6 +514,12 @@
       { code:'SF', city:'SAN FRANCISCO', name:'49ERS', pri:[170,0,0], sec:[179,153,93], hel:[179,153,93], pants:[179,153,93],
         roster: null }
     ];
+    // Skin tones: 0 light, 1 medium, 2 dark. SKIN_DARK comes from Tecmo's face data (tools/skin_tones.py),
+    // which only has light and dark. Tecmo has no medium: list jersey numbers by team, e.g. { BUF: [12] }.
+    const SKINS = [[214, 160, 120], [164, 110, 74], [106, 68, 47]];
+    const SKIN_DARK = {"BUF":[34,80,83,84,75,78,96,97,56,37,47,46],"IND":[45,20,80,84,73,69,53,78,79,76,51,54,38,37,27],"MIA":[33,49,83,85,80,78,69,62,91,98,77,92,93,55,37,22,25,26,4],"NE":[39,44,80,88,78,68,60,92,55,95,58,56,37,42,31,23],"NYJ":[32,24,88,85,96,58,40,45,22,21],"CIN":[21,30,85,81,82,72,51,59,50,45,24,27,33],"CLE":[34,21,84,88,82,66,97,75,60,56,59,24,26,31,30,22],"HOU":[1,44,81,84,85,80,96,99,95,54,91,23,28,27,25],"PIT":[42,83,82,86,65,63,74,66,98,93,50,54,95,49,27,37],"DEN":[26,30,82,80,88,69,76,90,91,73,56,24,34,27,49],"KC":[35,23,83,87,90,57,59,58,31,29,20,27],"LA":[34,32,86,83,88,68,60,93,57,51,48,36,33,45],"SD":[35,82,87,83,89,53,63,76,99,57,55,91,30,22,25,44],"SEA":[32,44,89,81,65,57,79,51,96,97,27,29,41,22],"DAL":[22,34,83,88,61,92,96,56,97,51,45,30,20,37],"NYG":[24,30,82,85,66,60,70,77,58,52,56,28,25,29,47],"PHI":[12,41,23,86,89,88,68,96,92,59,99,56,52,21,26,48,20],"PHX":[81,86,89,67,70,61,63,72,78,55,58,56,27,47,43,46],"WAS":[21,83,81,84,76,77,71,55,99,58,28,35,23,40],"CHI":[35,84,82,95,72,50,32,21,20,23],"DET":[9,20,83,84,82,89,75,53,93,77,58,55,47,39,36,35],"GB":[33,35,84,81,86,93,54,50,97,44,22],"MIN":[34,84,81,83,64,56,97,57,48,39,29,47],"TB":[40,33,88,84,62,96,79,51,58,99,59,45,29,39,30],"ATL":[30,81,86,80,85,69,64,71,97,95,58,56,21,22,40],"LA_R":[43,21,80,83,75,78,96,99,93,53,54,48,25,26,22],"NO":[34,21,84,80,97,94,93,57,53,51,56,41,40,28,39],"SF":[33,82,80,77,62,61,74,95,94,29,26,42,43]};
+    const SKIN_MEDIUM = {};
+    for (const t of TEAMS) t.skin = Object.fromEntries(TSB[t.code].map(([, num]) => [num, SKIN_MEDIUM[t.code]?.includes(num) ? 1 : SKIN_DARK[t.code]?.includes(num) ? 2 : 0]));
     for (const t of TEAMS) t.roster = TSB[t.code].map(([pos, num, name, rs, rp, ms, hp, ps, pc, rec, bc, extra]) => ({ pos, num, name, rs, rp, ms, hp, ps, pc, rec, bc, ...extra }));
 
     const KITS = {
@@ -480,28 +528,27 @@
     };
 
     for (const k of [KITS.home, KITS.away]) for (const [key, v] of Object.entries({ jersey: [24,54,104], trim: [245,158,11], pants: [241,245,249], belt: [15,23,42], sock: [24,54,104], cleat: [15,23,42], skin: [138,72,36], tape: [248,250,252], glove: [248,250,252], helmet: [15,23,42], visor: [2,132,199], mask: [226,232,240] })) k[key] ||= v;
-    const colorDist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+    // Slot 1 (homeIdx) is always the user's club in the engine. With userAway it is the visitor, so the
+    // HOME/AWAY wording and the left/right order on screen follow `leftSide()`, the slot of the visiting team.
+    const leftSide = () => (st.userAway ? 1 : 0);
+    const slotTeam = side => TEAMS[side === 1 ? st.homeIdx : st.awayIdx];
+    const scoreLine = (sep = ' - ') => { const l = leftSide(); return `${slotTeam(l).code} ${st.score[l]}${sep}${slotTeam(1 - l).code} ${st.score[1 - l]}`; };
     function applyTeamKits() {
-      const a = TEAMS[st.awayIdx], h = TEAMS[st.homeIdx];
-      KITS.home.jersey = [...h.pri];
-      KITS.home.pants = [...h.pants];
-      KITS.home.helmet = [...h.hel];
-      KITS.home.sock = [...h.pri];
-      KITS.home.visor = [...h.sec];
-
-      const clash = colorDist(a.pri, h.pri) < 95;
-      KITS.away.jersey = clash ? [245, 247, 250] : [...a.pri];
-      KITS.away.pants = clash ? [...a.pri] : [...a.pants];
-      KITS.away.helmet = [...a.hel];
-      KITS.away.sock = [...a.pri];
-      KITS.away.visor = clash ? [...a.pri] : [...a.sec];
-
-      KITS.home.trim = [...h.sec]; KITS.away.trim = clash ? [...a.pri] : [...a.sec];
-      for (const k of [KITS.home, KITS.away]) k.num = k.jersey[0] + k.jersey[1] + k.jersey[2] > 600 ? [30, 41, 59] : [248, 250, 252];
+      [KITS.away, KITS.home].forEach((k, side) => {
+        const t = slotTeam(side), white = st.white[side];
+        k.jersey = white ? [245, 247, 250] : [...t.pri];
+        k.pants = [...t.pants];
+        k.helmet = [...t.hel];
+        k.sock = [...t.pri];
+        k.visor = [...t.sec];
+        k.trim = white ? [...t.pri] : [...t.sec];
+        k.num = white ? [...t.pri] : (t.pri[0] + t.pri[1] + t.pri[2] > 600 ? [30, 41, 59] : [248, 250, 252]);
+      });
+      const l = leftSide(), a = slotTeam(l), h = slotTeam(1 - l);
       $('awayCode').textContent = a.code;
       $('homeCode').textContent = h.code;
-      $('awayDot').style.background = `rgb(${KITS.away.jersey})`;
-      $('homeDot').style.background = `rgb(${KITS.home.jersey})`;
+      $('awayDot').style.background = `rgb(${a.pri})`;
+      $('homeDot').style.background = `rgb(${h.pri})`;
       fieldDirty = true;
     }
 
@@ -603,10 +650,15 @@
       onComplete: null
     };
 
+    // a random matchup each time the game opens: the title background and the team select start on it
+    const firstAway = Math.floor(Math.random() * TEAMS.length);
+    const firstHome = (firstAway + 1 + Math.floor(Math.random() * (TEAMS.length - 1))) % TEAMS.length;
     const st = {
       mode: 'title',
-      awayIdx: 0,
-      homeIdx: 27,
+      awayIdx: firstAway,
+      homeIdx: firstHome,
+      userAway: false,
+      white: [true, false],   // uniform by slot: true = away whites
       cpuOnly: false,
       qtrLen: 180,
       playClockOpt: 0,
@@ -1365,13 +1417,34 @@
         lToeOut = legL.toeOut; rToeOut = legR.toeOut;
       }
 
-      return {
+      const pose = {
         pelvis: w(0, pY, 0), chest: u(0, cY, fp * .42), neck: u(0, nY, fp * .68), head: u(0, hY, fp * .88),
         lSh: u(-sw, nY - .06, shZ + armL * .09 * Math.min(1, speed / 5)), rSh: u(sw, nY - .06, shZ + armR * .09 * Math.min(1, speed / 5)),
         lEl, lHa, rEl, rHa,
         lHi: w(lHipL.x, lHipL.y, lHipL.z), rHi: w(rHipL.x, rHipL.y, rHipL.z),
         lKn, lFo, rKn, rFo, lAnklePitch, rAnklePitch, lToeOut, rToeOut
       };
+      if (p.src?.kneel) Object.assign(pose, {   // holder: right knee down, fingers on the ball
+        pelvis: w(0, .62, 0), chest: w(0, 1.04, .12), neck: w(0, 1.30, .18), head: w(0, 1.52, .24),
+        lSh: w(-.35, 1.22, .16), rSh: w(.35, 1.22, .16), lEl: w(-.36, .90, .34), lHa: w(-.14, .62, .50), rEl: w(.34, .92, .40), rHa: w(.04, .88, .60),
+        lHi: w(-.16, .60, 0), lKn: w(-.20, .56, .44), lFo: w(-.20, .08, .40), rHi: w(.16, .60, 0), rKn: w(.18, .10, .06), rFo: w(.18, .10, -.42),
+        lAnklePitch: 0, rAnklePitch: .6
+      });
+      // kicker's swing: plant on the left, cock the right leg back, drive it through and up
+      const k = p.kickT;
+      if (k !== undefined && k > -.26 && p.isRun && st.kickType !== 'scrimmage' && st.mode !== 'playing' && st.mode !== 'cadence') {
+        const ramp = (a, b, from, to) => from + (to - from) * Math.max(0, Math.min(1, (k - a) / (b - a)));
+        const a = k < -.12 ? ramp(-.26, -.12, 0, -1.0) : k < 0 ? ramp(-.12, 0, -1.0, .35) : k < .6 ? ramp(0, .18, .35, 1.75) : ramp(.6, 1.0, 1.75, .25);
+        const bend = k < -.12 ? ramp(-.26, -.12, 0, 1.5) : ramp(-.12, .02, 1.5, 0);
+        const hip = 1.09, ky = hip - Math.cos(a) * .5, kz = Math.sin(a) * .5;
+        Object.assign(pose, {
+          lHi: w(-.16, hip, 0), lKn: w(-.18, .60, .10), lFo: w(-.18, .09, .02),
+          rHi: w(.16, hip, 0), rKn: w(.17, ky, kz), rFo: w(.17, ky - Math.cos(a - bend) * .5, kz + Math.sin(a - bend) * .5),
+          lEl: w(-.70, 1.50, .06), lHa: w(-1.02, 1.46, .16), rEl: w(.55, 1.32, -.20), rHa: w(.62, 1.08, -.36),
+          lAnklePitch: 0, rAnklePitch: .7
+        });
+      }
+      return pose;
     }
 
     // When the movement changes, the difference from the last drawn pose fades out over 140 ms.
@@ -1731,7 +1804,7 @@
     };
     let plFar = false;
     function buildPolygonPlayer(pose, opts) {
-      plFar = !opts.hasBall;
+      plFar = !opts.hasBall && !opts.close;   // close: a portrait, which always gets the full face
       const B = shapeFor(opts.pos), sx = pose.rSh.x - pose.lSh.x, sz = pose.rSh.z - pose.lSh.z, sl = Math.hypot(sx, sz) || 1;
       const shift = (p, side, d) => ({ x: p.x + sx / sl * side * d, y: p.y, z: p.z + sz / sl * side * d });
       const q = { ...pose }, ds = (B.sw - 1) * .24 + (B.ar - 1) * .04, dh = (B.wa - 1) * .07;
@@ -1752,8 +1825,9 @@
       }
     }
 
-    function emitPlayer(pose, { isHome, hasBall, stunned = false, num = '22' }, B) {
+    function emitPlayer(pose, { isHome, hasBall, stunned = false, num = '22', close = false }, B) {
       const k = isHome ? KITS.home : KITS.away;
+      const skin = SKINS[TEAMS[isHome ? st.homeIdx : st.awayIdx].skin[num] ?? 1];
       const jersey = stunned ? [100, 116, 139] : k.jersey;
       const sx = pose.rSh.x - pose.lSh.x, sz = pose.rSh.z - pose.lSh.z, sl = Math.hypot(sx, sz) || 1;
       const right = { x: sx / sl, y: 0, z: sz / sl }, fwd = { x: -right.z, y: 0, z: right.x };
@@ -1816,7 +1890,7 @@
         sculptLimb(sh, el, ha, out, side,
           [[0, .092], [.22, .094], [.45, .078], [.7, .076], [1, .054], [1.2, .070], [1.45, .062], [1.75, .041], [2, .036]].map(([u, r]) => [u, r * (u < 1.7 ? B.ar : 1)]),
           [[.2, 10, .022, .18, 1.2], [.64, 90, .026, .17, .75], [.52, -90, .024, .22, .85], [1.0, -90, .010, .08, .7], [1.2, 25, .016, .16, .9], [1.25, -110, .010, .18, .9]],
-          u => u < .42 ? jersey : u < .46 ? k.trim : u < .49 ? W : u >= .72 && u < .77 ? (isHome ? k.trim : DK) : u >= 1.96 ? k.glove : u >= 1.74 ? k.tape : k.skin, near);
+          u => u < .42 ? jersey : u < .46 ? k.trim : u < .49 ? W : u >= .72 && u < .77 ? (isHome ? k.trim : DK) : u >= 1.96 ? k.glove : u >= 1.74 ? k.tape : skin, near);
         addEllipsoid3D(ha, .058, .060, .062, yaw, 0, k.glove, near ? 10 : 6, near ? 6 : 3);
       }
 
@@ -1835,27 +1909,27 @@
       }
 
       // Neck, helmet, face, visor, cage
-      loft(lerp(pose.chest, pose.neck, .8), pose.head, [[0, .112, .100], [.35, .086, .084], [1, .074, .076]], k.skin, 14);
+      loft(lerp(pose.chest, pose.neck, .8), pose.head, [[0, .112, .100], [.35, .086, .084], [1, .074, .076]], skin, 14);
       const H = pose.head;
       const hp = (r, y, f) => ({ x: H.x + right.x * r + fwd.x * f, y: H.y + y, z: H.z + right.z * r + fwd.z * f });
       addEllipsoid3D(hp(0, .015, -.012), .162, .170, .180, yaw, 0, k.helmet, 16, 9);
-      addEllipsoid3D(hp(0, -.042, .085), .112, .105, .098, yaw, 0, k.skin, 10, 6);
-      for (const r of [-1, 1]) addEllipsoid3D(hp(r * .116, -.058, .042), .052, .086, .100, yaw, 0, k.helmet, 8, 5);
+      addEllipsoid3D(hp(0, -.042, .085), .112, .105, .098, yaw, 0, skin, 10, 6);
+      for (const r of [-1, 1]) addEllipsoid3D(hp(r * .112, -.062, .040), .046, .080, .100, yaw, 0, k.helmet, 8, 5);
       const shell = (x, deg, lift) => { const t = deg * Math.PI / 180, q = Math.sqrt(1 - (x / .162) ** 2); return hp(x * (1 + lift / .162), .015 + Math.sin(t) * (.170 * q + lift), -.012 + Math.cos(t) * (.180 * q + lift)); };
       const core = { x: H.x, y: H.y + .015, z: H.z };
       for (const [x0, x1, col, lift] of [[-.030, .030, k.trim, .006], [-.008, .008, [248, 250, 252], .0085]]) for (let i = 0, n = plFar ? 8 : 24; i < n; i++) {
         const a = 22 + i * 177.6 / n, b = a + 177.6 / n, xm = (x0 + x1) / 2;
         for (const [l, r] of [[x0, xm], [xm, x1]]) pushQuad3D(shell(l, a, lift), shell(r, a, lift), shell(r, b, lift), shell(l, b, lift), col, core);
       }
-      addEllipsoid3D(hp(0, .006, .158), .118, .040, .040, yaw, 0, k.visor, 12, 5);
-      const bar = (a, b) => addBonePrism3D(a, b, .011, .011, .011, .011, k.mask, fwd, { sides: 6 });
-      for (const [y, wHalf, f] of plFar ? [[-.085, .118, .186]] : [[-.060, .128, .190], [-.112, .108, .180]]) {
-        bar(hp(-wHalf, y, .095), hp(-.055, y, f)); bar(hp(-.055, y, f), hp(.055, y, f)); bar(hp(.055, y, f), hp(wHalf, y, .095));
-      }
-      for (const r of [-.052, .052]) bar(hp(r, -.030, .186), hp(r, -.112, .181));
+      // facemask: curved bars that run ear to ear and meet their uprights (fewer pieces on distant players)
+      const bar = (a, b) => addBonePrism3D(a, b, .0085, .0085, .0085, .0085, k.mask, fwd, { sides: plFar ? 4 : 6 });
+      const arc = (y, y0, x0, f) => { let p; for (let i = 0, n = plFar ? 4 : 10; i <= n; i++) { const u = i * 2 / n - 1, q = hp(x0 * u, y + (y0 - y) * u * u, .095 + (f - .095) * (1 - u * u * u * u)); if (p) bar(p, q); p = q; } };
+      arc(.036, .020, .132, .200); arc(-.070, -.040, .140, .218);
+      if (!plFar) arc(-.125, -.075, .122, .205);
+      for (const r of [-.068, .068]) { if (!plFar) bar(hp(r, -.074, .212), hp(r, -.122, .200)); bar(hp(r, .033, .196), hp(r * 1.25, -.072, .212)); }
 
       // ---- fine detail, only on players close enough to show it ----
-      if (Math.hypot(pose.pelvis.x - cam.x, pose.pelvis.z - cam.z) < (plFar ? 12 : 40)) {
+      if (close || Math.hypot(pose.pelvis.x - cam.x, pose.pelvis.z - cam.z) < (plFar ? 12 : 40)) {
         const white = [248, 250, 252], dark = [15, 23, 42];
         const add = (a, b, k1) => ({ x: a.x + b.x * k1, y: a.y + b.y * k1, z: a.z + b.z * k1 });
         const unit = (a, b) => { const x = b.x - a.x, y = b.y - a.y, z = b.z - a.z, l = Math.hypot(x, y, z) || 1; return { x: x / l, y: y / l, z: z / l }; };
@@ -1896,15 +1970,16 @@
           };
           patch([[.100, -.075], [.072, .030], [.038, .085], [.066, -.025]], k.trim);
           patch([[.066, -.075], [.038, -.025], [.020, .040], [.040, -.075]], white);
-          rod(hp(r * .146, -.055, .060), hp(r * .075, -.140, .140), .011, white);
+          rod(hp(r * .138, -.085, .075), hp(r * .030, -.146, .156), .008, white);   // chin strap
           addEllipsoid3D(hp(r * .140, -.045, .070), .014, .016, .016, yaw, 0, k.mask, 6, 3);
-          rod(hp(r * .030, -.028, .181), hp(r * .072, -.030, .172), .009, dark); // eye black
+          // eye, brow
+          addEllipsoid3D(hp(r * .040, -.018, .178), .019, .011, .008, yaw, 0, [240, 240, 240], 8, 4);
+          addEllipsoid3D(hp(r * .040, -.018, .187), .008, .009, .004, yaw, 0, dark, 6, 3);
+          addEllipsoid3D(hp(r * .042, .006, .180), .028, .006, .006, yaw, 0, [40, 24, 20], 6, 3);
         }
-        addEllipsoid3D(hp(0, -.140, .140), .056, .028, .040, yaw, 0, white, 10, 4);  // chin cup
-        addEllipsoid3D(hp(0, -.082, .178), .038, .013, .010, yaw, 0, white, 8, 4);   // mouth guard
-        addEllipsoid3D(hp(0, .105, .130), .045, .022, .030, yaw, 0, dark, 8, 4);     // front bumper
-        addEllipsoid3D(hp(0, -.050, -.180), .062, .022, .016, yaw, 0, white, 8, 4);  // rear bumper
-        bar(hp(-.135, -.020, .100), hp(-.060, -.026, .184)); bar(hp(.060, -.026, .184), hp(.135, -.020, .100)); bar(hp(0, -.060, .192), hp(0, -.112, .183));
+        addEllipsoid3D(hp(0, -.048, .185), .014, .024, .012, yaw, 0, skin, 6, 4);   // nose
+        addEllipsoid3D(hp(0, -.148, .158), .036, .018, .024, yaw, 0, white, 10, 4);    // chin cup
+        addEllipsoid3D(hp(0, -.050, -.180), .062, .022, .016, yaw, 0, white, 8, 4);    // rear bumper
       }
 
       if (hasBall) {
@@ -2007,7 +2082,7 @@
       target = fieldStatic;
       rect(-400, -200, 400, 500, [20, 92, 48], 1, -0.02);
       for (let z = startEZ; z < end; z += 5) {
-        const col = z < 0 ? KITS.home.jersey : (z >= goal ? KITS.away.jersey : (Math.floor(z / 5) % 2 === 0 ? [22,163,74] : [21,128,61]));
+        const col = z < 0 ? TEAMS[st.homeIdx].pri : (z >= goal ? TEAMS[st.awayIdx].pri : (Math.floor(z / 5) % 2 === 0 ? [22,163,74] : [21,128,61]));
         rect(-26.5, z, 26.5, z + 5, col, 1, 0.0);
       }
       const white = [255, 255, 255];
@@ -2048,7 +2123,8 @@
     const fmtSpot = z => {
       const y = Math.max(1, Math.min(99, Math.round(flipped() ? 100 - z : z)));   // HOME/AWAY stay with the teams
       if (y === 50) return 'MIDFIELD';
-      return y < 50 ? `HOME ${y}` : `AWAY ${100 - y}`;
+      const [own, far] = st.userAway ? ['AWAY', 'HOME'] : ['HOME', 'AWAY'];
+      return y < 50 ? `${own} ${y}` : `${far} ${100 - y}`;
     };
     const fmtClock = sec => {
       const s = Math.max(0, Math.ceil(sec));
@@ -2321,10 +2397,13 @@
       });
       st.defs = rLine.map(d => {
         const rat = getPlayerRating(1 - kickingTeam, d.pos);
-        return { ...d, startX0: d.x, num: rat.num, rating: rat, isHome: recSideHome, vx: 0, vz: 0, yaw: dir > 0 ? Math.PI : 0, spd: spdFromRating(rat.ms), commit: false, tCom: 0, tType: 'wrap', stun: 0, ragdoll: null };
+        return { ...d, stride: 0, startX0: d.x, num: rat.num, rating: rat, isHome: recSideHome, vx: 0, vz: 0, yaw: dir > 0 ? Math.PI : 0, spd: spdFromRating(rat.ms), commit: false, tCom: 0, tType: 'wrap', stun: 0, ragdoll: null };
       });
 
       const kicker = st.offTeam[0];
+      st.wind = null; run.kickT = undefined;
+      const boot = getPlayerRating(kickingTeam, 'K');
+      Object.assign(kicker, { num: boot.num, rating: boot });
       Object.assign(run, { role: 'K', num: kicker.num, name: kicker.rating.name, rating: kicker.rating, isHome: kickSideHome, x: kicker.x, z: kicker.z, vx: 0, vz: 0, h: dir > 0 ? 0 : Math.PI, tackled: false, ragdoll: null, stam: 100, maxStam: 100 });
       updateCamera(0, kickZ + dir * (T.kickCam ? 12 : 0), true);
 
@@ -2343,8 +2422,30 @@
       updateHud();
     }
 
+    // the kicker runs up and swings; the ball leaves at the moment of contact
     function launchKick(kind) {
       $('kickMeterBox').classList.remove('active');
+      const dir = offDir(), dur = kind === 'kickoff' ? .8 : .55;
+      run.h = dir > 0 ? 0 : Math.PI; run.kickT = -dur;
+      st.wind = { kind, dur, x0: run.x, z0: run.z, x1: ball.x - .16 * dir, z1: ball.z - dir * .5 };
+      st.mode = 'kick_flight';
+    }
+
+    function stepWindUp(dt) {
+      const w = st.wind, dir = offDir();
+      const t = run.kickT = Math.min(0, run.kickT + dt), u = Math.min(1, (t + w.dur) / (w.dur - .12));
+      const x = run.x, z = run.z;
+      if (w.kind !== 'punt') { run.x = w.x0 + (w.x1 - w.x0) * u; run.z = w.z0 + (w.z1 - w.z0) * u; }
+      else { ball.z = run.z + dir * .6; ball.y = 1.25 - .8 * Math.max(0, Math.min(1, (t + .3) / .3)); }   // the drop
+      run.vx = u < 1 ? (run.x - x) / dt : 0; run.vz = u < 1 ? (run.z - z) / dt : 0;
+      run.stride += Math.hypot(run.x - x, run.z - z) * GAIT_K;
+      // place kicks: the rush and the protection come together
+      if (w.kind === 'fg' || w.kind === 'pat') for (const d of st.defs) if ((d.z - st.losZ) * dir > .5) d.z -= dir * 1.6 * dt;
+      updateCamera(ball.x, ball.z, false);
+      if (t >= 0) { st.wind = null; run.vx = run.vz = 0; fireKick(w.kind); }
+    }
+
+    function fireKick(kind) {
       const dir = offDir();
       const power = st.kickPower;
       st.pl = null; st.puntFrom = null;
@@ -2754,7 +2855,27 @@
         holder.x = (st.hash || 0) + 0.65;
         holder.z = spotZ;
       }
-      Object.assign(run, { role: 'K', x: kicker.x, z: kicker.z, vx: 0, vz: 0 });
+      // the kicker or punter wears his own name and number
+      const leg = getPlayerRating(st.poss, kind === 'punt' ? 'P' : 'K');
+      Object.assign(kicker, { num: leg.num, rating: leg });
+      st.wind = null; run.kickT = undefined;
+      if (kind === 'fg' || kind === 'pat') {
+        // everybody tight: seven on the line, a wing off each end, holder at seven yards, kicker back and to the side
+        const hx = st.hash || 0, put = (o, x, dz) => { o.x = o.startX = o.fromX = hx + x * dir; o.z = o.startZ = st.losZ + dir * dz; o.path = null; };
+        const line = { C: 0, LG: -1.4, RG: 1.4, LT: -2.8, RT: 2.8, WR1: -4.2, TE: 4.2 };
+        for (const o of st.offTeam) if (o.role in line) put(o, line[o.role], -.7);
+        for (const o of st.offTeam) if (o.role === 'WR2' || o.role === 'FB') put(o, o.role === 'WR2' ? 5.3 : -5.3, -1.6);
+        // the holder kneels on the far side of the ball from the camera so it stays in view
+        const near = Math.sign(cam.x - hx) || 1;
+        if (holder) { holder.x = holder.startX = holder.fromX = hx - near * .6; holder.z = holder.startZ = spotZ; holder.path = null; holder.h = near * Math.PI / 2; holder.kneel = true; }
+        kicker.x = hx + near * 1.3; kicker.z = spotZ - dir * 1.9;
+        // nine rush, two hang back to jump for it
+        [-5.6, -4.2, -2.8, -1.4, 0, 1.4, 2.8, 4.2, 5.6, -2, 2].forEach((x, i) => {
+          const d = st.defs[i];
+          if (d) { d.x = d.startX0 = hx + x * dir; d.z = st.losZ + dir * (i < 9 ? 1.25 : 3.6); d.coverRole = null; }
+        });
+      }
+      Object.assign(run, { role: 'K', pos: kicker.pos, num: kicker.num, name: leg.name, rating: leg, h: dir > 0 ? 0 : Math.PI, stride: 0, x: kicker.x, z: kicker.z, vx: 0, vz: 0 });
       Object.assign(ball, { state: 'tee', x: st.hash || 0, y: 0.28, z: spotZ, yaw: dir > 0 ? 0 : Math.PI, pitch: 0.15, kind });
 
       updateCamera(st.hash || 0, spotZ, true);
@@ -2791,8 +2912,10 @@
       spawnScrimmage(st.losZ, playIdx);
       const picking = !st.cpuOnly && st.poss === 0;   // on defense you get time to choose your man
       st.mode = 'cadence'; st.cadenceT = picking ? T.comHike : 0.85; st.cadenceStep = 0;
-      $('cadenceBanner').textContent = picking ? '[A] / [B] SWITCH DEFENDER' : 'READY...';
-      $('cadenceBanner').classList.add('active');
+      // the cadence calls are drawn over the QB (drawSnapCall); the banner is only the defender prompt
+      $('cadenceBanner').textContent = '[A] / [B] SWITCH DEFENDER';
+      $('cadenceBanner').classList.toggle('active', picking);
+      st.hikeAt = 0;
       tone(320, 320, 0.08, 'square', 0.10);
     }
 
@@ -2800,6 +2923,7 @@
       st.charge = null;
       st.mark = st.hero = null;
       $('cadenceBanner').classList.remove('active');
+      st.hikeAt = performance.now();
       st.mode = 'playing';
       st.pl = { off: st.poss, los: st.losZ, down: st.down, pass: PLAYBOOK[st.playIdx]?.type === 'pass' };
       whistle();
@@ -2819,7 +2943,7 @@
       const play = PLAYBOOK[st.playIdx];
       st.scripted = !!play.script; st.thrown = false; st.paT = 0;
       for (const o of st.offTeam) o.sc = play.script ? { i: 0, t: 0, done: false, give: play.chain.includes(o.role), route: play.type === 'pass' && play.eligible.includes(o.role) } : null;
-      pop(st.hash || 0, 3.4, st.losZ, st.blownUp ? (st.allOut ? 'ALL-OUT RUSH!' : st.sawIt ? 'THEY SAW IT COMING!' : 'PLAY BLOWN UP!') : play.name, !st.blownUp, 1.15);
+      pop(st.hash || 0, 7, st.losZ, st.blownUp ? (st.allOut ? 'ALL-OUT RUSH!' : st.sawIt ? 'THEY SAW IT COMING!' : 'PLAY BLOWN UP!') : play.name, !st.blownUp, 1.15);
     }
 
     // --------------------------------------------------------------------------
@@ -2828,7 +2952,10 @@
     function showPlayBanner(tag, head, sub, totalSec, nextFn) {
       st.mode = 'replay_tackle';
       // the player's own timing replaces the built-in one (the final score screen stays put)
-      if (totalSec < 900) totalSec = T.waitPress ? 1e7 : T.playGap;
+      // an ordinary down moves on quicker than a first down, score or turnover
+      if (totalSec < 900) totalSec = T.waitPress ? 1e7 : T.playGap * (/^\d\w\w & /.test(head) ? 0.6 : 1);
+      // Tecmo style: just the call across the field. The final score keeps its card and buttons.
+      $('replayOverlay').classList.toggle('flash', tag !== 'FINAL SCORE');
       st.repTimer = totalSec;
       st.repTotal = totalSec;
       st.scale = T.slowmo ? 0.30 : 1;
@@ -2846,6 +2973,7 @@
       st.hold = run.ragdoll && tag !== 'HALFTIME' ? { t: 0, still: 0 } : null;
       $('replayOverlay').classList.toggle('active', !st.hold);
       st.nextAction = nextFn;
+      if (head === 'FIRST DOWN!') [523, 659, 784, 1047].forEach((f, i) => tone(f, f, 0.09, 'square', 0.11, 0.45 + i * 0.09));
       updateHud();
     }
 
@@ -2867,7 +2995,7 @@
       if (st.qtr === 2) {
         st.qtr = 3; st.clock = st.qtrLen;
         st.next = { kickoff: true };
-        showPlayBanner('HALFTIME', '2ND HALF KICKOFF', `${getTeamObj(0).code} ${st.score[0]} - ${getTeamObj(1).code} ${st.score[1]}`, 2.4, () => setupKickoff(0));
+        showPlayBanner('HALFTIME', '2ND HALF KICKOFF', scoreLine(), 2.4, () => setupKickoff(0));
         return true;
       }
       if (st.qtr === 4 && st.score[0] === st.score[1]) {
@@ -2988,7 +3116,7 @@
         tdFanfare();
         pop(run.x, 3.4, clampedZ, 'TOUCHDOWN!', true, 1.4);
         spark(run.x, 1.5, clampedZ, 28, 11, '#fde047');
-        showPlayBanner(`${getTeamObj(st.poss).name} • +6 POINTS`, 'TOUCHDOWN!', `${getTeamObj(0).code} ${st.score[0]} - ${getTeamObj(1).code} ${st.score[1]}`, 2.75, () => {
+        showPlayBanner(`${getTeamObj(st.poss).name} • +6 POINTS`, 'TOUCHDOWN!', scoreLine(), 2.75, () => {
           if (st.qtr === 5) { finishGame(); return; }
           st.losZ = dir > 0 ? 97 : 3;
           startSpecialKick('pat');
@@ -3000,7 +3128,7 @@
       if (st.kickType === 'kickoff' || st.kickType === 'punt') {
         const spot1 = Math.max(1, Math.min(99, clampedZ));
         setNext(spot1);
-        showPlayBanner(`${reason} • RETURN`, 'TACKLED!', `${getTeamObj(st.poss).code} 1ST & 10 AT ${fmtSpot(spot1)}`, 2.45, () => openPlayCalling(spot1, true));
+        showPlayBanner(`${reason} • RETURN`, '1ST & 10', `${getTeamObj(st.poss).code} BALL ON ${fmtSpot(spot1)}`, 2.45, () => openPlayCalling(spot1, true));
         return;
       }
 
@@ -3009,7 +3137,7 @@
 
       if (reachedFirst) {
         setNext(clampedZ);
-        showPlayBanner(`${reason} • +${gained} YDS`, 'FIRST DOWN!', `1ST & 10 AT ${fmtSpot(clampedZ)}`, 2.45, () => openPlayCalling(clampedZ, true));
+        showPlayBanner(`${reason} • +${gained} YDS`, 'FIRST DOWN!', `+${gained} YARDS`, 2.45, () => openPlayCalling(clampedZ, true));
       } else if (st.down < 4) {
         st.down++;
         const nextSpot = opts.incomplete ? st.losZ : clampedZ;
@@ -3017,8 +3145,8 @@
         const toGo = Math.max(1, Math.round(Math.abs(st.firstDownZ - nextSpot)));
         showPlayBanner(
           opts.incomplete ? 'PASS INCOMPLETE' : `${reason} • ${gained >= 0 ? '+' + gained : gained} YDS`,
-          opts.incomplete ? 'INCOMPLETE!' : 'TACKLED!',
-          `${ORD[st.down]} & ${toGo} AT ${fmtSpot(nextSpot)}`,
+          `${ORD[st.down]} & ${st.firstDownZ <= 0 || st.firstDownZ >= 100 ? 'GOAL' : toGo}`,
+          opts.incomplete ? 'INCOMPLETE' : gained > 0 ? `+${gained} YARDS` : gained < 0 ? `LOSS OF ${-gained}` : 'NO GAIN',
           2.40,
           () => openPlayCalling(nextSpot, false)
         );
@@ -3033,14 +3161,20 @@
     function finishGame() {
       const a = getTeamObj(0), h = getTeamObj(1);
       const head = st.score[1] > st.score[0] ? `${h.name} WIN!` : (st.score[0] > st.score[1] ? `${a.name} WIN!` : 'TIE GAME!');
-      showPlayBanner('FINAL SCORE', head, `${a.code} ${st.score[0]} — ${h.code} ${st.score[1]}`, 999, () => {
+      showPlayBanner('FINAL SCORE', head, scoreLine(' — '), 999, () => {
         $('replayOverlay').classList.remove('active');
         if ($('goActions')) $('goActions').style.display = 'none';
         startNewGame();
       });
       st.mode = 'gameover';
-      if ($('goActions')) $('goActions').style.display = 'flex';
-      $('repHint').textContent = 'PRESS [A] FOR REMATCH • [B] FOR TEAM SELECT';
+      // show it at once: a hold for a falling carrier is never released after the game is over
+      st.hold = null; st.nextAction = null;
+      $('replayOverlay').classList.add('active');
+      // only its buttons leave this card, and not until presses meant for the last play have passed
+      const ga = $('goActions'), lock = v => { ga.style.pointerEvents = v ? 'none' : ''; ga.style.opacity = v ? .4 : 1; for (const b of ga.children) b.disabled = v; };
+      ga.style.display = 'flex';
+      lock(true); setTimeout(() => lock(false), 1500);
+      $('repHint').textContent = 'CHOOSE PLAY AGAIN, GAME STATS OR CHANGE TEAMS';
     }
 
     function tackleRunner(d, reason = 'TACKLED') {
@@ -3246,7 +3380,10 @@
         return;
       }
 
+      if (st.mode === 'kick_flight' && st.wind) { stepWindUp(rawDt); return; }
+
       if (st.mode === 'kick_flight' && ball.state === 'kick') {
+        if (run.kickT !== undefined) run.kickT += rawDt;
         ball.t += rawDt;
         const u = Math.min(1, ball.t / ball.dur);
         ball.x = ball.fromX + (ball.toX - ball.fromX) * u;
@@ -3284,7 +3421,7 @@
               st.score[st.poss] += pts;
               tdFanfare();
               st.next = { kickoff: true };
-              showPlayBanner(`${ball.kind.toUpperCase()} GOOD • +${pts}`, "IT'S GOOD!", `${getTeamObj(0).code} ${st.score[0]} - ${getTeamObj(1).code} ${st.score[1]}`, 2.45, () => {
+              showPlayBanner(`${ball.kind.toUpperCase()} GOOD • +${pts}`, "IT'S GOOD!", scoreLine(), 2.45, () => {
                 if (st.qtr === 5 && ball.kind === 'fg') { finishGame(); return; }
                 setupKickoff(st.poss);
               });
@@ -3362,12 +3499,11 @@
         followMotion(rawDt);
         if (st.cadenceT <= 0.42 && st.cadenceStep === 0) {
           st.cadenceStep = 1;
-          $('cadenceBanner').textContent = 'DOWN...';
+          $('cadenceBanner').classList.remove('active');
           tone(360, 360, 0.08, 'square', 0.11);
         }
         if (st.cadenceT <= 0) {
           if (!st.cpuOnly && st.poss === 1) {
-            $('cadenceBanner').textContent = 'PRESS [A] TO SNAP';
             if ((st.hutT = (st.hutT || 0) - rawDt) <= 0) { st.hutT = .2; tone(300, 250, 0.05, 'square', 0.07); }   // HUT, HUT
             if (st.playClockOpt > 0 && st.playClock > 0) {
               st.playClock = Math.max(0, st.playClock - rawDt);
@@ -4289,7 +4425,8 @@
       ensureAudio();
       if (st.mode === 'title') { if ($('scrTeams').hidden) titleScreen('teams'); else startNewGame(); return; }
       if (st.mode === 'pb_off' || st.mode === 'pb_def') { confirmPlaybookFocus(); return; }
-      if (st.mode === 'replay_tackle' || st.mode === 'replay_td' || st.mode === 'gameover') {
+      if (st.mode === 'gameover') return;
+      if (st.mode === 'replay_tackle' || st.mode === 'replay_td') {
         advanceFromReplay();
         return;
       }
@@ -4427,7 +4564,7 @@
       ctx.fillStyle = '#ef4444'; ctx.fillRect(at.x - 23, at.y - 2, 46, 4);
       ctx.fillStyle = '#4ade80'; ctx.fillRect(at.x - 23, at.y - 2, 46 * mine, 4);
       if (performance.now() % 240 < 160) {
-        ctx.font = '900 11px system-ui,sans-serif'; ctx.textAlign = 'center';
+        ctx.font = 'italic 900 11px K64, system-ui, sans-serif'; ctx.textAlign = 'center';
         ctx.lineWidth = 3; ctx.strokeStyle = '#0f172a'; ctx.strokeText('MASH A', at.x, at.y - 8);
         ctx.fillStyle = '#fef08a'; ctx.fillText('MASH A', at.x, at.y - 8);
       }
@@ -4436,13 +4573,7 @@
 
     function pressTecmoB() {
       ensureAudio();
-      if (st.mode === 'gameover') {
-        $('replayOverlay').classList.remove('active');
-        if ($('goActions')) $('goActions').style.display = 'none';
-        st.mode = 'title';
-        $('titleOverlay').classList.remove('hidden');
-        return;
-      }
+      if (st.mode === 'gameover') return;
       if (st.grapple?.man) {
         mashGrapple();
         return;
@@ -4517,7 +4648,7 @@
     // --------------------------------------------------------------------------
     // the title screens sit over the real field with both teams lined up; team cards get a portrait from the game's own models
     const menuScene = () => {
-      const key = st.awayIdx + '-' + st.homeIdx;
+      const key = [st.awayIdx, st.homeIdx, st.userAway, st.white].join('-');
       if (st.menuKey === key) return;
       st.menuKey = key;
       applyTeamKits(); rebuildStaticField();
@@ -4526,10 +4657,11 @@
     };
     const portraits = () => {
       const cw = cvs.width, ch = cvs.height;
-      for (const [id, isHome, team] of [['awayPic', false, TEAMS[st.awayIdx]], ['homePic', true, TEAMS[st.homeIdx]]]) {
+      for (const [id, side] of [['awayPic', leftSide()], ['homePic', 1 - leftSide()]]) {
+        const isHome = side === 1, team = slotTeam(side);
         const pic = $(id), aspect = pic.width / pic.height, h = Math.min(ch, cw / aspect), w = h * aspect;
         solid.n = 0; target = solid;
-        buildPolygonPlayer(getPose({ x: 0, z: 60, vx: 0, vz: 0, h: Math.PI + (isHome ? -.45 : .45), stride: 0, src: {} }), { isHome, num: team.roster[0].num, pos: 'QB' });
+        buildPolygonPlayer(getPose({ x: 0, z: 60, vx: 0, vz: 0, h: Math.PI + (isHome ? -.45 : .45), stride: 0, src: {} }), { isHome, num: team.roster[0].num, pos: 'QB', close: true });
         const bg = team.pri.map(v => (v * .35 + 40) / 255), f = h * 3 / 1.5;   // about 1.5 yds of man fills the card
         gl.viewport(0, 0, cw, ch); gl.clearColor(bg[0], bg[1], bg[2], 1); gl.enable(gl.DEPTH_TEST); gl.disable(gl.BLEND);
         gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.useProgram(prog);
@@ -4575,7 +4707,8 @@
 
         // Every offensive player is ALWAYS rendered (either upright pose or persistent ragdoll)
         for (const o of st.offTeam) {
-          const isCarrier = (o.role === run.role) && carrierHasBall;
+          const booting = o.role === 'K' && run.role === 'K' && st.kickType !== 'scrimmage';   // a kicker is drawn from `run` too, without the ball
+          const isCarrier = (o.role === run.role) && (carrierHasBall || booting);
           if (isCarrier) {
             if (run.ragdoll) {
               const px = Number.isFinite(run.ragdoll.pts.pelvis?.x) ? run.ragdoll.pts.pelvis.x : run.x;
@@ -4586,9 +4719,9 @@
                 ball.x = px; ball.y = Math.max(0.24, run.ragdoll.pts.pelvis.y + 0.12); ball.z = pz;
               }
             } else {
-              drawGroundShadow(run.x, run.z, true);
+              drawGroundShadow(run.x, run.z, !booting);
               const qbThrowing = run.role === 'QB' && (!!st.charge || st.throwT > 0);
-              buildPolygonPlayer(getPose({ ...run, isRun: true, hasBall: true, isThrowing: qbThrowing, throwT: st.throwT, cocked: !!st.charge, src: run }), { isHome: run.isHome, hasBall: true, num: run.num, pos: run.pos || 'RB1' });
+              buildPolygonPlayer(getPose({ ...run, isRun: true, hasBall: !booting, isThrowing: qbThrowing, throwT: st.throwT, cocked: !!st.charge, src: run }), { isHome: run.isHome, hasBall: !booting, num: run.num, pos: run.pos || 'RB1' });
             }
           } else {
             const isFumCtrlO = ball.state === 'loose' && !st.cpuOnly && st.poss === 1 && T.fumCtrl && st.fumUserOff === o;
@@ -4621,7 +4754,11 @@
 
         // ALWAYS render the 3D football inside solid/decal BEFORE gl.drawArrays so it is NEVER hidden!
         if (ball.state === 'tee') {
-          render3DFootball(ball.x, ball.y, ball.z, ball.yaw, ball.pitch, st.kickType !== 'scrimmage');
+          if (st.kickType === 'scrimmage' || st.kickType === 'punt') render3DFootball(ball.x, ball.y, ball.z, ball.yaw, ball.pitch, false);
+          else {
+            const tee = st.kickType === 'kickoff';   // stood on end: on a tee for kickoffs, on the turf for place kicks
+            render3DFootball(ball.x, (tee ? .14 : .02) + .235 * T.ballSize, ball.z, ball.yaw, -Math.PI / 2 + .12, tee);
+          }
         } else if (ball.state === 'snap') {
           render3DFootball(ball.x, ball.y, ball.z, Math.atan2(ball.toX - ball.fromX, ball.toZ - ball.fromZ), 0, false, ball.spin);
         } else if (ball.state === 'pass') {
@@ -4729,7 +4866,7 @@
             ctx.save();
             ctx.translate(ex, ey);
             if (label) {
-              ctx.font = '900 10px system-ui,sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+              ctx.font = 'italic 900 10px K64, system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
               const lx = -Math.cos(ang) * 20, ly = -Math.sin(ang) * 18;
               ctx.lineWidth = 3; ctx.strokeStyle = '#0f172a'; ctx.strokeText(label, lx, ly);
               ctx.fillStyle = col; ctx.fillText(label, lx, ly);
@@ -4745,7 +4882,7 @@
             ctx.beginPath(); ctx.moveTo(p.x, p.y + 8); ctx.lineTo(p.x - 8, p.y - 6); ctx.lineTo(p.x + 8, p.y - 6); ctx.closePath();
             ctx.fill(); ctx.stroke();
             if (label) {
-              ctx.font = '900 10px system-ui,sans-serif'; ctx.textAlign = 'center';
+              ctx.font = 'italic 900 10px K64, system-ui, sans-serif'; ctx.textAlign = 'center';
               ctx.strokeText(label, p.x, p.y - 10);
               ctx.fillText(label, p.x, p.y - 10);
             }
@@ -4782,7 +4919,7 @@
         const q = proj(st.mark.x, 3.9, st.mark.z);
         if (q) {
           const txt = 'TURNOVER • ' + st.mark.code + ' BALL';
-          ctx.save(); ctx.font = '900 13px system-ui'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          ctx.save(); ctx.font = 'italic 900 13px K64, system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
           const w = ctx.measureText(txt).width + 18, x = Math.max(w / 2 + 6, Math.min(vw.w - w / 2 - 6, q.x)), y = Math.max(150, Math.min(vw.h - 150, q.y));
           ctx.fillStyle = 'rgba(127,29,29,.92)'; ctx.fillRect(x - w / 2, y - 12, w, 24);
           ctx.fillStyle = '#fde047'; ctx.fillText(txt, x, y + 1);
@@ -4799,13 +4936,14 @@
       }
       updateSelected();
       drawPlayerTags();
+      drawSnapCall();
       drawRatingNotes();
       drawGrapple();
       for (const c of st.pops) {
         const p = proj(c.x, c.y, c.z);
         if (p) {
           ctx.globalAlpha = Math.min(1, c.life * 2);
-          ctx.font = `900 ${Math.round(16 * c.sc)}px system-ui,sans-serif`;
+          ctx.font = `italic 900 ${Math.round(16 * c.sc)}px K64, system-ui, sans-serif`;
           ctx.lineWidth = 4; ctx.strokeStyle = '#0f172a'; ctx.strokeText(c.txt, p.x, p.y);
           ctx.fillStyle = c.col; ctx.fillText(c.txt, p.x, p.y);
         }
@@ -4826,7 +4964,7 @@
       }
       if (low) {
         ctx.save();
-        ctx.font = '900 11px system-ui,sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+        ctx.font = 'italic 900 11px K64, system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
         ctx.lineWidth = 3; ctx.strokeStyle = '#0f172a';
         ctx.strokeText(`${name} #${num}`, low.x, low.y + 3);
         ctx.fillStyle = col; ctx.fillText(`${name} #${num}`, low.x, low.y + 3);
@@ -4859,7 +4997,7 @@
       }
       for (const [o, n] of st.notes || []) { if (n.until < now || o.ragdoll) st.notes.delete(o); else show.set(o, n); }
       ctx.save();
-      ctx.font = '900 10px system-ui,sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+      ctx.font = 'italic 900 10px K64, system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
       // ball carrier and your defender first; a label with no clear room is left out rather than piled on
       const mine = st.userDefRole, rank = o => o === run ? 0 : (!st.cpuOnly && st.poss === 0 && o.role === mine ? 1 : 2);
       const placed = [];
@@ -4882,12 +5020,34 @@
       ctx.restore();
     }
 
+    // "DOWN... SET... HIKE!" floats over the quarterback
+    function drawSnapCall() {
+      const hike = st.mode === 'playing' && st.hikeAt && performance.now() - st.hikeAt < 600;
+      if (!hike && st.mode !== 'cadence') return;
+      const qb = st.offTeam.find(o => o.role === 'QB');
+      const p = qb && proj(qb.x, 2.6, qb.z);
+      if (!p) return;
+      const y = p.y - 4;
+      const waiting = !hike && !st.cpuOnly && st.poss === 1 && st.cadenceT <= 0;
+      const text = hike ? 'HIKE!' : st.cadenceStep ? 'SET...' : 'DOWN...';
+      ctx.save();
+      ctx.textAlign = 'center'; ctx.textBaseline = 'bottom'; ctx.lineJoin = 'round';
+      const line = (t, ly, col) => {   // same size as MASH A and the name tags
+        ctx.font = 'italic 900 11px K64, system-ui, sans-serif';
+        ctx.lineWidth = 3; ctx.strokeStyle = '#0a1240'; ctx.strokeText(t, p.x, ly); ctx.fillStyle = col; ctx.fillText(t, p.x, ly);
+      };
+      line(text, y - (waiting ? 13 : 0), hike ? '#ffc61a' : '#ffffff');
+      if (waiting) line('PRESS A', y, '#ffc61a');
+      ctx.restore();
+    }
+
     function drawPlayerTags() {
       const m = st.mode;
       if (!['playing', 'cadence', 'kickoff_aim', 'punt_aim', 'fg_aim', 'kick_flight'].includes(m)) return;
       const userDef = !st.cpuOnly && st.poss === 0, userOff = !st.cpuOnly && st.poss === 1;
       const tag = (o, col) => o && !o.ragdoll && playerTag(o.x, o.z, o.rating?.name || o.name, o.num, o.stam, col);
-      if (m === 'kick_flight') { tag(st.defs[0], '#fde047'); return; }   // the returner
+      if (m === 'kick_flight' && (st.kickType === 'kickoff' || st.kickType === 'punt')) { if (!st.wind) tag(st.defs[0], '#fde047'); return; }   // the returner
+      if (m === 'kick_flight') return;
       if (ball.state === 'pass') tag(ball.rec, '#fde047');
       else if (ball.state === 'loose') tag(userOff ? st.fumUserOff : null, '#fde047');
       else if (!run.tackled) {
@@ -4914,10 +5074,11 @@
 
     function updateHud() {
       if (!st.hold) {   // scoreboard waits for the carrier to stop
-        $('awayScore').textContent = st.score[0];
-        $('homeScore').textContent = st.score[1];
-        $('awayPoss').textContent = st.poss === 0 ? '▶' : '';
-        $('homePoss').textContent = st.poss === 1 ? '◀' : '';
+        const l = leftSide();
+        $('awayScore').textContent = st.score[l];
+        $('homeScore').textContent = st.score[1 - l];
+        $('awayPoss').textContent = st.poss === l ? '▶' : '';
+        $('homePoss').textContent = st.poss !== l ? '◀' : '';
         $('hudClock').textContent = fmtClock(st.clock);
 
         const dir = offDir();
@@ -4930,7 +5091,7 @@
           const goalLeft = dirFor(nx.poss) > 0 ? 100 - nx.losZ : nx.losZ, need = Math.max(1, Math.round(Math.abs(nx.firstDownZ - nx.losZ)));
           $('hudDown').textContent = nx.kickoff ? 'KICKOFF' : (nx.pat ? 'EXTRA PT' : `${ORD[nx.down]} & ${goalLeft <= need ? 'GOAL' : need}`);
           $('hudSpot').textContent = nx.kickoff ? '—' : fmtSpot(nx.losZ);
-          if (nx.poss !== undefined) { $('awayPoss').textContent = nx.poss === 0 ? '▶' : ''; $('homePoss').textContent = nx.poss === 1 ? '◀' : ''; }
+          if (nx.poss !== undefined) { $('awayPoss').textContent = nx.poss === leftSide() ? '▶' : ''; $('homePoss').textContent = nx.poss !== leftSide() ? '◀' : ''; }
         }
       }
 
@@ -4980,7 +5141,7 @@
     const showTitle = () => { st.mode = 'title'; st.menuKey = null; $('titleOverlay').classList.remove('hidden'); titleScreen('main'); };
 
     const renderTeamCards = () => {
-      const a = TEAMS[st.awayIdx], h = TEAMS[st.homeIdx];
+      const a = slotTeam(leftSide()), h = slotTeam(1 - leftSide());
       $('awayCity').textContent = a.city; $('awayName').textContent = a.name;
       $('homeCity').textContent = h.city; $('homeName').textContent = h.name;
       // bars compare each club with the rest of the league, worst 1 to best 7
@@ -4990,9 +5151,14 @@
         const all = TEAMS.map(t => score(t, pos, keys)), lo = Math.min(...all), hi = Math.max(...all), v = t => 1 + Math.round((score(t, pos, keys) - lo) / Math.max(.01, hi - lo) * 6);
         return `<div class="rt"><span>${bars(v(a))}</span><b>${label}</b><span>${bars(v(h))}</span></div>`;
       }).join('');
-      $('awayCtrlTag').textContent = 'CPU';
-      $('homeCtrlTag').textContent = st.cpuOnly ? 'CPU' : 'PLAYER 1';
-      $('btnModeToggle').textContent = st.cpuOnly ? 'MODE: CPU VS CPU DEMO' : 'MODE: 1P (HOME) VS CPU';
+      const you = st.cpuOnly ? -1 : 1;   // slot 1 is the user
+      $('awayCtrlTag').textContent = you === leftSide() ? 'PLAYER 1' : 'CPU';
+      $('homeCtrlTag').textContent = you === 1 - leftSide() ? 'PLAYER 1' : 'CPU';
+      $('awayKit').textContent = `UNIFORM: ${st.white[leftSide()] ? 'AWAY' : 'HOME'}`;
+      $('homeKit').textContent = `UNIFORM: ${st.white[1 - leftSide()] ? 'AWAY' : 'HOME'}`;
+      $('btnSide').textContent = `YOU PLAY: ${st.userAway ? 'AWAY' : 'HOME'}`;
+      $('btnSide').disabled = st.cpuOnly;
+      $('btnModeToggle').textContent = st.cpuOnly ? 'MODE: CPU VS CPU DEMO' : 'MODE: 1P VS CPU';
       $('btnQtrLen').textContent = `QUARTER: ${Math.round(st.qtrLen / 60)} MIN`;
     };
 
@@ -5013,10 +5179,19 @@
       el.addEventListener('click', e => { if (e.detail === 0) fire(e); else { e.preventDefault(); e.stopPropagation(); } });
     };
 
-    bindTap($('awayPrev'), () => { st.awayIdx = (st.awayIdx + TEAMS.length - 1) % TEAMS.length; if (st.awayIdx === st.homeIdx) st.awayIdx = (st.awayIdx + TEAMS.length - 1) % TEAMS.length; renderTeamCards(); });
-    bindTap($('awayNext'), () => { st.awayIdx = (st.awayIdx + 1) % TEAMS.length; if (st.awayIdx === st.homeIdx) st.awayIdx = (st.awayIdx + 1) % TEAMS.length; renderTeamCards(); });
-    bindTap($('homePrev'), () => { st.homeIdx = (st.homeIdx + TEAMS.length - 1) % TEAMS.length; if (st.homeIdx === st.awayIdx) st.homeIdx = (st.homeIdx + TEAMS.length - 1) % TEAMS.length; renderTeamCards(); });
-    bindTap($('homeNext'), () => { st.homeIdx = (st.homeIdx + 1) % TEAMS.length; if (st.homeIdx === st.awayIdx) st.homeIdx = (st.homeIdx + 1) % TEAMS.length; renderTeamCards(); });
+    const stepTeam = (card, by) => {
+      const side = card === 'away' ? leftSide() : 1 - leftSide(), mine = side ? 'homeIdx' : 'awayIdx', other = side ? 'awayIdx' : 'homeIdx';
+      st[mine] = (st[mine] + TEAMS.length + by) % TEAMS.length;
+      if (st[mine] === st[other]) st[mine] = (st[mine] + TEAMS.length + by) % TEAMS.length;
+      renderTeamCards();
+    };
+    for (const card of ['away', 'home']) {
+      bindTap($(card + 'Prev'), () => stepTeam(card, -1));
+      bindTap($(card + 'Next'), () => stepTeam(card, 1));
+      bindTap($(card + 'Kit'), () => { const side = card === 'away' ? leftSide() : 1 - leftSide(); st.white[side] = !st.white[side]; renderTeamCards(); });
+    }
+    // change sides: both clubs keep their card and uniform, the user takes the other one
+    bindTap($('btnSide'), () => { st.userAway = !st.userAway; [st.awayIdx, st.homeIdx] = [st.homeIdx, st.awayIdx]; st.white.reverse(); renderTeamCards(); });
     bindTap($('btnModeToggle'), () => { st.cpuOnly = !st.cpuOnly; renderTeamCards(); });
     bindTap($('btnQtrLen'), () => { st.qtrLen = st.qtrLen === 180 ? 300 : (st.qtrLen === 300 ? 60 : 180); renderTeamCards(); });
     bindTap($('btnPlayClockOpt'), () => {
@@ -5056,14 +5231,17 @@
     bindTap($('kickMeterBox'), pressTecmoA);
     bindTap($('replayOverlay'), () => {
       const elapsed = st.repTotal - st.repTimer;
-      if (elapsed > 0.70 || st.mode === 'gameover') advanceFromReplay();
+      if (elapsed > 0.35 && st.mode !== 'gameover') advanceFromReplay();
     });
 
     // Touch Thumbstick & NES Buttons
     const touchCapable = (navigator.maxTouchPoints || 0) > 0 || window.matchMedia('(pointer: coarse)').matches;
-    let touchVisible = touchCapable;
+    let touchVisible = touchCapable, padInput = false;
+    const usePad = v => { if (padInput !== v) { padInput = v; syncTouchBtn(); } };
+    window.addEventListener('keydown', () => usePad(true), true);
+    window.addEventListener('pointerdown', e => { if (e.pointerType === 'touch') usePad(false); }, true);
     const syncTouchBtn = () => {
-      root.classList.toggle('notouch', !touchVisible);
+      root.classList.toggle('notouch', !touchVisible || padInput);
       const b = $('btnTouch'); b.hidden = !touchCapable;
       b.textContent = touchVisible ? 'TOUCH BUTTONS: ON' : 'TOUCH BUTTONS: OFF';
     };
@@ -5143,7 +5321,7 @@
 
     const statsHtml = () => {
       if (!st.box) return '<h2>GAME STATS</h2><p>No game played yet.</p>';
-      const all = Object.values(st.box.p), sides = [st.awayIdx, st.homeIdx].map(i => TEAMS[i].code), n = v => v || 0;
+      const all = Object.values(st.box.p), sides = [leftSide(), 1 - leftSide()].map(i => slotTeam(i).code), n = v => v || 0;
       const sum = (t, k) => all.reduce((a, l) => a + (l.team === t ? n(l[k]) : 0), 0);
       const grid = (title, head, rows) => !rows.length ? '' : `<h3>${title}</h3><div class="tm-scroll"><table><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr>` +
         rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('') + '</table></div>';
@@ -5284,7 +5462,7 @@
       if (root !== navRoot) { navRoot = root; navClear(); navIdx = 0; }
       const items = navItems(root);
       if (!items.includes(navEl)) navSet((root.id === 'titleOverlay' && items.find(el => el.classList.contains('pri'))) || items[Math.min(navIdx, items.length - 1)]);
-      navIdx = items.indexOf(navEl);
+      navIdx = Math.max(0, items.indexOf(navEl));   // stays usable if a menu was briefly locked and empty
       return items;
     };
     const navMove = (dx, dy) => {
@@ -5347,6 +5525,7 @@
       if (!gp) return;
       const on = i => !!gp.buttons[i]?.pressed, pad = { a: on(0), b: on(1), start: on(9) };
       const was = prevPad; prevPad = pad;
+      if (gp.buttons.some(b => b.pressed) || gp.axes.some(a => Math.abs(a) > 0.55)) usePad(true);
       if (pad.start && !was.start) { if (st.mode === 'title' && !menuRoot()?.id.endsWith('Modal')) navPick(); else togglePause(); }
       const root = menuRoot();
       if (root) {
