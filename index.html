@@ -128,6 +128,48 @@
     #teamModal { position: fixed; inset: 0; z-index: 111; overflow-y: auto; touch-action: pan-x pan-y; background: #020617; color: #e2e8f0; padding: calc(env(safe-area-inset-top, 0px) + 14px) 14px 30px; }
     #statModal { position: fixed; inset: 0; z-index: 111; overflow-y: auto; touch-action: pan-x pan-y; background: #020617; color: #e2e8f0; padding: calc(env(safe-area-inset-top, 0px) + 14px) 14px 30px; }
     #teamModal[hidden] { display: none; }
+    #teamModal [hidden] { display: none !important; }
+    #gameRoot #teamModal .tm-bar .m-btn.on { background: #ffc61a; color: #0a1240; }
+    #teamModal .bk-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)) !important; }
+    #editModal { position: fixed; inset: 0; z-index: 111; display: flex; flex-direction: column; gap: 6px; color: #e2e8f0; padding: calc(env(safe-area-inset-top, 0px) + 8px) 10px 10px; }
+    #editModal[hidden], #editModal [hidden] { display: none !important; }
+    #editModal > * { width: 100%; max-width: 620px; margin: 0 auto; box-sizing: border-box; }
+    #editModal .ed-tabs { display: flex; gap: 4px; } #editModal .ed-tabs button { flex: 1; }
+    #editModal .ed-head { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 8px; align-items: start; border-bottom: 3px solid #ffc61a; padding-bottom: 6px; }
+    #editModal .ed-head canvas { width: 100%; }
+    #editModal .ed-head > div, #editModal .ed-head > div > div[data-tab] { display: flex; flex-direction: column; gap: 4px; }
+    #editModal .ed-body { flex: 1; min-height: 0; overflow-y: auto; touch-action: pan-y; }
+    #editModal .ed-body > div { display: flex; flex-direction: column; gap: 4px; padding: 3px; }
+    #editModal > .m-btn { margin-top: 0; flex: none; }
+    #editModal :is(input, .ed-btn, .ed-tabs button) { font: 800 14px system-ui; padding: 9px; background: #0f172a; color: #fde047; border: 2px solid #475569; min-width: 0; user-select: text; -webkit-user-select: text; }
+    #editModal .ed-tabs button.on { background: #ffc61a; color: #0a1240; }
+    #editModal .ed-text { display: flex; align-items: center; gap: 8px; font-size: 13px; } #editModal .ed-text input { flex: 1; }
+    #editModal .ed-body > [data-tab="players"] > .ed-text { padding: 0 6px; }
+    #editModal #edColors { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 4px; }
+    #editModal #edColors button { aspect-ratio: 1; border: 2px solid #475569; padding: 0; }
+    #editModal #edColors button.on { border: 3px solid #fff; outline: 2px solid #fde047; }
+    #editModal #edColors button.on::after { content: '✓'; color: #fff; font-weight: 900; text-shadow: 0 0 3px #000, 0 0 3px #000; }
+    #editModal .ed-custom { display: grid; gap: 4px; font-size: 11px; color: #38bdf8; }
+    #editModal .ed-custom label { display: flex; align-items: center; gap: 8px; } #editModal .ed-custom input { flex: 1; }
+    #editModal .ed-custom input[type=range] { padding: 0; border: 0; } #editModal .ed-custom input[type=color] { height: 32px; padding: 2px; }
+    .vrow { display: flex; align-items: center; gap: 6px; background: #131c52; color: #fff; padding: 3px 5px; font-size: 13px; cursor: pointer; flex: none; }
+    .vrow .vl { width: 34%; } .vrow .vv { flex: 1; min-width: 0; text-align: center; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+    .vrow select { display: none; }
+    #scrTeams .opt-row { display: flex; flex-direction: column; gap: 4px; width: 100%; }
+    #scrTeams .cyc::before { content: '◀'; float: left; } #scrTeams .cyc::after { content: '▶'; float: right; }
+    #scrTeams .tc-name.nav-focus, #scrTeams .tc-name.nav-focus * { color: #0a1240 !important; text-shadow: none !important; }
+    #scrTeams .tc-name.nav-focus { background: #ffc61a !important; }
+    #gameRoot .vrow .vbtn, #tunePanel .vbtn { flex: none; width: 38px; min-width: 0; height: 32px; padding: 0; background: #1746c4; color: #fff; border: 0; }
+    .vrow .meter { width: 54px; height: 8px; background: #0006; } .vrow .meter i { display: block; height: 100%; background: #3ddc6a; }
+    #gameRoot .vrow.nav-focus, #tunePanel .vrow.nav-focus { background: #ffc61a; color: #0a1240; }
+    #gameRoot #hintBar { z-index: 130; } #hintBar[hidden] { display: none; }
+    #gameRoot.hints :is(#helpModal, #teamModal, #statModal, #editModal, #titleOverlay) { padding-bottom: 60px; }
+    #gameRoot.hints #hintBar { font-size: 12px; flex-wrap: wrap; gap: 4px; }
+    #oskBox { position: fixed; inset: 0; z-index: 120; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 12px; padding: 14px; background: rgba(2,6,23,.94); }
+    #oskBox[hidden] { display: none; }
+    #oskText { font: 900 20px K64, system-ui; color: #fde047; border-bottom: 3px solid #fde047; min-width: 220px; text-align: center; white-space: pre; }
+    #oskKeys { display: grid; grid-template-columns: repeat(8, minmax(0, 52px)); gap: 5px; width: 100%; justify-content: center; }
+    #oskKeys button { font: 900 14px K64, system-ui; padding: 11px 0; background: #0f172a; color: #fff; border: 2px solid #475569; }
     #statModal[hidden] { display: none; }
     #teamModal .tm-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 10px 0; }
     #statModal .tm-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 10px 0; }
@@ -175,7 +217,7 @@
     /* 4th & 64 menu style. Font: Kanit 900 italic, (c) Cadson Demak, SIL Open Font License 1.1 */
     @font-face { font-family: 'K64'; src: url(data:font/woff2;base64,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) format('woff2'); font-weight: 100 900; font-style: italic; }
     :root { --red: #d7261c; --blue: #1746c4; --gold: #ffc61a; --navy: #0a1240; --k: 'K64', system-ui, sans-serif; }
-    #gameRoot button, #gameRoot .bc-bar, #gameRoot h1, #gameRoot h2, #helpModal button, #teamModal button, #statModal button, .play-card, .play-name, .pb-title, .pb-tag, #repHead, #repTag, #repSub, #cadenceBanner, .tm-code, .tm-pts, .val { font-family: var(--k); font-style: italic; }
+    #gameRoot button, #gameRoot .bc-bar, #gameRoot h1, #gameRoot h2, #helpModal button, #teamModal button, #editModal button, #statModal button, .play-card, .play-name, .pb-title, .pb-tag, #repHead, #repTag, #repSub, #cadenceBanner, .tm-code, .tm-pts, .val { font-family: var(--k); font-style: italic; }
     #titleOverlay { padding: 0 0 calc(env(safe-area-inset-bottom, 0px) + 46px); background: linear-gradient(180deg, rgba(10,18,64,.05), rgba(10,18,64,.45)); justify-content: flex-start; font: italic 900 14px var(--k); color: #fff; overflow: hidden; }
     #titleOverlay [hidden] { display: none !important; }
     .scr { flex: 1; min-height: 0; width: 100%; max-width: 980px; display: flex; flex-direction: column; align-items: center; gap: 8px; overflow-y: auto; touch-action: pan-y; padding: 0 10px 8px; }
@@ -252,8 +294,8 @@
     #gameRoot #analogKnob { background: #fff; }
     #gameRoot #analogBase { background: rgba(10,18,64,.55); }
     #gameRoot .nes-btn:is(:active, .active) { background: var(--gold); color: var(--navy); }
-    #gameRoot :is(#helpModal, #teamModal, #statModal) { background: var(--navy); }
-    #gameRoot :is(#helpModal, #teamModal, #statModal) h3 { color: var(--gold); border-bottom: 3px solid var(--red); }
+    #gameRoot :is(#helpModal, #teamModal, #statModal, #editModal) { background: var(--navy); }
+    #gameRoot :is(#helpModal, #teamModal, #statModal, #editModal) h3 { color: var(--gold); border-bottom: 3px solid var(--red); }
     #tunePanel { background: var(--navy) !important; border-top: 3px solid var(--gold) !important; }
     #tunePanel button, #tunePanel select, #tuneBtn { border-radius: 0 !important; box-shadow: none !important; }
     #tunePanel button { background: var(--blue) !important; border: 2px solid #fff !important; color: #fff !important; }
@@ -328,6 +370,7 @@
           <button id="btnExhibition" type="button" class="mi pri">EXHIBITION</button>
           <button type="button" class="mi" disabled>SEASON <small>SOON</small></button>
           <button id="btnTeams" type="button" class="mi">ROSTERS</button>
+          <button id="btnEditor" type="button" class="mi">TEAM EDITOR</button>
           <button id="btnOptions" type="button" class="mi">OPTIONS</button>
           <button id="btnStats" type="button" class="mi">STATS</button>
           <button id="btnHelpTitle" type="button" class="mi">CONTROLS</button>
@@ -363,7 +406,6 @@
           <button id="btnTitleBack" type="button" class="mi">BACK</button>
         </div>
       </div>
-      <div class="keys"><span><b>A</b>SELECT</span><span><b>B</b>BACK</span><span><b>S</b>PAUSE</span></div>
     </div>
 
     <!-- Smooth Slide-Up Playbook & Defensive Read Overlay -->
@@ -418,7 +460,24 @@
 
     <div id="helpModal" hidden><button id="btnHelpClose" type="button" class="m-btn">CLOSE</button><h3>Everywhere</h3><table><tr><th>Action</th><th>Touch</th><th>Keyboard</th><th>Controller</th></tr><tr><td>Move</td><td>Left stick</td><td>WASD or arrows</td><td>Left stick</td></tr><tr><td>Sprint</td><td>Push stick to edge</td><td>Shift</td><td>RT, or full stick</td></tr><tr><td>Open this page</td><td>HELP</td><td>H</td><td>Back / Select</td></tr></table><h3>Offense</h3><table><tr><th>Action</th><th>Touch</th><th>Keyboard</th><th>Controller</th></tr><tr><td>Lob pass</td><td>Tap A, or tap a receiver</td><td>Tap Z or Enter</td><td>Tap A</td></tr><tr><td>Bullet pass</td><td>Hold A, or hold on a receiver</td><td>Hold Z or Enter</td><td>Hold A</td></tr><tr><td>Next receiver</td><td>B</td><td>X or Space</td><td>B</td></tr><tr><td>Pump fake</td><td>C</td><td>C</td><td>X or Y</td></tr><tr><td>Juke left / right</td><td>JUKE L / JUKE R</td><td>Q / E</td><td>LB / RB</td></tr><tr><td>Truck</td><td>A</td><td>Z or Enter</td><td>A</td></tr><tr><td>Spin</td><td>B</td><td>X or Space</td><td>B</td></tr><tr><td>Hurdle</td><td>C</td><td>C</td><td>X or Y</td></tr></table><h3>Defense</h3><table><tr><th>Action</th><th>Touch</th><th>Keyboard</th><th>Controller</th></tr><tr><td>Dash (far) or dive (close)</td><td>A</td><td>Z or Enter</td><td>A</td></tr><tr><td>Shed a block</td><td>Tap A</td><td>Tap Z or Enter</td><td>Tap A</td></tr><tr><td>Switch defender</td><td>B</td><td>X or Space</td><td>B</td></tr><tr><td>Strafe</td><td>Hold C</td><td>Hold C</td><td>Hold X or Y</td></tr></table><p>Turbo, juke, spin, truck, hurdle, pump fake, strafe and penalties are off until turned on in the &#9881; settings. Juke left and right are from the ball carrier&rsquo;s point of view.</p></div>
 
-    <div id="teamModal" hidden><button id="btnTeamClose" type="button" class="m-btn">CLOSE</button><div class="tm-bar"><select id="tmSelect" aria-label="Team"></select><span id="tmMatch" class="tm-bar"></span></div><div id="tmBook"></div><div id="tmBody"></div></div>
+    <div id="hintBar" class="keys" hidden></div>
+    <div id="oskBox" hidden><div id="oskText"></div><div id="oskKeys"></div></div>
+    <div id="editModal" hidden>
+      <div class="ed-tabs"><button type="button" data-tab="team">TEAM</button><button type="button" data-tab="uniform">UNIFORM</button><button type="button" data-tab="players">PLAYERS</button></div>
+      <div class="ed-head"><canvas id="edPic" width="240" height="270"></canvas><div><select id="edTeam" aria-label="Team"></select><div data-tab="players"><select id="edPlayer" aria-label="Player"></select></div><div data-tab="uniform"><button id="edSet" type="button" class="ed-btn"></button><select id="edPart" aria-label="Part"></select></div></div></div>
+      <div class="ed-body">
+        <div data-tab="team">
+          <label class="ed-text">CITY<input id="edCity" maxlength="16" autocomplete="off"></label><label class="ed-text">NAME<input id="edName" maxlength="16" autocomplete="off"></label><label class="ed-text">SHORT<input id="edAbbr" maxlength="4" autocomplete="off"></label>
+          <button id="edNew" type="button" class="ed-btn">NEW TEAM (COPY)</button><button id="edDelete" type="button" class="ed-btn">DELETE TEAM</button><button id="edRestore" type="button" class="ed-btn">RESTORE DELETED</button><button id="edReset" type="button" class="ed-btn">RESET THIS TEAM</button>
+        </div>
+        <div data-tab="uniform"><div id="edColors"></div>
+          <div class="ed-custom"><label>HUE<input id="edHue" type="range" min="0" max="360" step="6"></label><label>STRENGTH<input id="edSat" type="range" min="0" max="100" step="5"></label>
+            <label>LIGHTNESS<input id="edLum" type="range" min="0" max="100" step="4"></label><label>ANY COLOR<input id="edWheel" type="color"></label></div></div>
+        <div data-tab="players" id="edFields"></div>
+      </div>
+      <button id="btnEditClose" type="button" class="m-btn">SAVE AND CLOSE</button>
+    </div>
+    <div id="teamModal" hidden><button id="btnTeamClose" type="button" class="m-btn">CLOSE</button><div class="tm-bar"><button id="tmTabBook" type="button" class="m-btn">PLAYBOOK</button><button id="tmTabRoster" type="button" class="m-btn">ROSTER</button><span id="tmMatch" class="tm-bar"></span></div><div><select id="tmSelect" aria-label="Team"></select></div><div id="tmBook"></div><div id="tmBody"></div></div>
 
     <div id="statModal" hidden><button id="btnStatClose" type="button" class="m-btn">CLOSE</button><div id="statBody"></div></div>
 
@@ -445,6 +504,36 @@
   <script>
   (() => {
     const $ = id => document.getElementById(id);
+
+    // Button hints follow whatever the player touched last: 'touch', 'keys' or 'pad' (and the pad's make)
+    const hintIn = { kind: ('ontouchstart' in window) ? 'touch' : 'keys', pad: 'xbox', timed: new Map() };
+    const BTN = {
+      touch: { A: 'A', B: 'B', C: 'C', pause: 'PAUSE' },
+      keys: { A: 'Z', B: 'X', C: 'C', pause: 'ESC' },
+      xbox: { A: 'A', B: 'B', C: 'X', pause: 'MENU' },
+      ps: { A: '✕', B: '○', C: '□', pause: 'OPTIONS' },
+      nintendo: { A: 'B', B: 'A', C: 'Y', pause: '+' }   // same positions, Nintendo's lettering
+    };
+    // A value row, LABEL ◀ VALUE ▶, drives a hidden <select>: tap the arrows, or left / right on a pad or keys
+    function makeRow(sel, label, meter) {
+      const row = document.createElement('div'); row.className = 'vrow'; row.dataset.nav = sel.dataset.key || sel.id || sel.dataset.slot || sel.dataset.sec || '';
+      row.innerHTML = '<span class="vl"></span><button type="button" class="vbtn">◀</button><span class="vv"></span>' + (meter ? '<span class="meter"><i></i></span>' : '') + '<button type="button" class="vbtn">▶</button>';
+      row.firstChild.textContent = label; if (!label) row.firstChild.hidden = true;
+      const show = () => { row.querySelector('.vv').textContent = sel.options[sel.selectedIndex]?.text || ''; if (meter) row.querySelector('.meter i').style.width = `${Math.min(100, +sel.value)}%`; };
+      row.step = dir => { sel.selectedIndex = (sel.selectedIndex + dir + sel.length) % sel.length; show(); sel.dispatchEvent(new Event('change', { bubbles: true })); };
+      const [prev, next] = row.querySelectorAll('.vbtn');
+      prev.addEventListener('click', e => { e.stopPropagation(); row.step(-1); }); next.addEventListener('click', e => { e.stopPropagation(); row.step(1); });
+      sel.before(row); row.appendChild(sel); sel.hidden = true; sel.show = show; show();
+      return row;
+    }
+    const btnName = k => BTN[hintIn.kind === 'pad' ? hintIn.pad : hintIn.kind][k];
+    const pressA = () => hintIn.kind === 'touch' ? 'TAP' : `PRESS ${btnName('A')} OR CLICK`;
+    const setHint = (id, fn) => { const text = fn(); $(id).textContent = text; hintIn.timed.set(id, { fn, text }); };
+    const setInputKind = kind => {
+      if (hintIn.kind === kind) return;
+      hintIn.kind = kind;
+      for (const [id, h] of hintIn.timed) if ($(id).textContent === h.text) setHint(id, h.fn);
+    };
     window.addEventListener('error', e => {
       const b = $('errBanner');
       if (b) { b.style.display = 'block'; b.textContent = 'RUNTIME: ' + (e.message || 'Error'); }
@@ -519,8 +608,36 @@
     const SKINS = [[214, 160, 120], [164, 110, 74], [106, 68, 47]];
     const SKIN_DARK = {"BUF":[34,80,83,84,75,78,96,97,56,37,47,46],"IND":[45,20,80,84,73,69,53,78,79,76,51,54,38,37,27],"MIA":[33,49,83,85,80,78,69,62,91,98,77,92,93,55,37,22,25,26,4],"NE":[39,44,80,88,78,68,60,92,55,95,58,56,37,42,31,23],"NYJ":[32,24,88,85,96,58,40,45,22,21],"CIN":[21,30,85,81,82,72,51,59,50,45,24,27,33],"CLE":[34,21,84,88,82,66,97,75,60,56,59,24,26,31,30,22],"HOU":[1,44,81,84,85,80,96,99,95,54,91,23,28,27,25],"PIT":[42,83,82,86,65,63,74,66,98,93,50,54,95,49,27,37],"DEN":[26,30,82,80,88,69,76,90,91,73,56,24,34,27,49],"KC":[35,23,83,87,90,57,59,58,31,29,20,27],"LA":[34,32,86,83,88,68,60,93,57,51,48,36,33,45],"SD":[35,82,87,83,89,53,63,76,99,57,55,91,30,22,25,44],"SEA":[32,44,89,81,65,57,79,51,96,97,27,29,41,22],"DAL":[22,34,83,88,61,92,96,56,97,51,45,30,20,37],"NYG":[24,30,82,85,66,60,70,77,58,52,56,28,25,29,47],"PHI":[12,41,23,86,89,88,68,96,92,59,99,56,52,21,26,48,20],"PHX":[81,86,89,67,70,61,63,72,78,55,58,56,27,47,43,46],"WAS":[21,83,81,84,76,77,71,55,99,58,28,35,23,40],"CHI":[35,84,82,95,72,50,32,21,20,23],"DET":[9,20,83,84,82,89,75,53,93,77,58,55,47,39,36,35],"GB":[33,35,84,81,86,93,54,50,97,44,22],"MIN":[34,84,81,83,64,56,97,57,48,39,29,47],"TB":[40,33,88,84,62,96,79,51,58,99,59,45,29,39,30],"ATL":[30,81,86,80,85,69,64,71,97,95,58,56,21,22,40],"LA_R":[43,21,80,83,75,78,96,99,93,53,54,48,25,26,22],"NO":[34,21,84,80,97,94,93,57,53,51,56,41,40,28,39],"SF":[33,82,80,77,62,61,74,95,94,29,26,42,43]};
     const SKIN_MEDIUM = {};
-    for (const t of TEAMS) t.skin = Object.fromEntries(TSB[t.code].map(([, num]) => [num, SKIN_MEDIUM[t.code]?.includes(num) ? 1 : SKIN_DARK[t.code]?.includes(num) ? 2 : 0]));
-    for (const t of TEAMS) t.roster = TSB[t.code].map(([pos, num, name, rs, rp, ms, hp, ps, pc, rec, bc, extra]) => ({ pos, num, name, rs, rp, ms, hp, ps, pc, rec, bc, ...extra }));
+    for (const t of TEAMS) t.roster = TSB[t.code].map(([pos, num, name, rs, rp, ms, hp, ps, pc, rec, bc, extra]) => ({ pos, num, name, rs, rp, ms, hp, ps, pc, rec, bc, ...extra,
+      skin: SKIN_MEDIUM[t.code]?.includes(num) ? 1 : SKIN_DARK[t.code]?.includes(num) ? 2 : 0 }));
+    // each team has a home and an away uniform
+    for (const t of TEAMS) t.uni = {
+      home: { helmet: [...t.hel], jersey: [...t.pri], pants: [...t.pants], number: t.pri[0] + t.pri[1] + t.pri[2] > 600 ? [30, 41, 59] : [248, 250, 252] },
+      away: { helmet: [...t.hel], jersey: [245, 247, 250], pants: [...t.pants], number: [...t.pri] }
+    };
+    // team editor: what the user changed is saved whole, per team code, in fv_teams
+    // `code` is a team's permanent id (rosters, playbooks, saves); `abbr` is the editable label on screen
+    for (const t of TEAMS) { t.abbr = t.code.replace('_', ' '); t.base = t.code; }
+    const pickTeam = t => JSON.parse(JSON.stringify({ city: t.city, name: t.name, abbr: t.abbr, base: t.base, sec: t.sec, uni: t.uni, roster: t.roster }));
+    const stockTeams = [...TEAMS], teamDefaults = Object.fromEntries(TEAMS.map(t => [t.code, pickTeam(t)]));
+    let myTeams = {};
+    try { myTeams = JSON.parse(localStorage.getItem('fv_teams')) || {}; } catch (e) {}
+    const storeTeams = () => { try { localStorage.setItem('fv_teams', JSON.stringify(myTeams)); } catch (e) {} };
+    const useTeam = (t, data) => {
+      Object.assign(t, JSON.parse(JSON.stringify(data)));
+      for (const [set, edge] of [['home', t.sec], ['away', t.uni.home.jersey]]) t.uni[set] = { stripe: [248, 250, 252], edge: [...edge], ...t.uni[set] };
+      t.pri = [...t.uni.home.jersey];   // menus and end zones follow the home jersey
+      t.skin = Object.fromEntries(t.roster.map(p => [p.num, p.skin]));
+    };
+    const fits = (m, d) => m?.roster?.length === d.roster.length && m.uni?.away;
+    for (const t of stockTeams) { const d = teamDefaults[t.code], m = myTeams[t.code]; useTeam(t, fits(m, d) ? { ...d, ...m } : d); }
+    // teams the user made, then drop the ones they deleted (a game needs two)
+    for (const [code, m] of Object.entries(myTeams)) {
+      const d = teamDefaults[m?.base];
+      if (teamDefaults[code] || !d || !fits(m, d)) continue;
+      const t = { code }; useTeam(t, { ...d, ...m }); TEAMS.push(t);
+    }
+    for (let i = TEAMS.length - 1; i >= 0 && TEAMS.length > 2; i--) if (myTeams._deleted?.includes(TEAMS[i].code)) TEAMS.splice(i, 1);
 
     const KITS = {
       home: { jersey:[170,0,0], pants:[179,153,93], helmet:[179,153,93], sock:[170,0,0], cleat:[248,250,252], visor:[250,204,21], mask:[248,250,252], skin:[132,88,60], glove:[248,250,252] },
@@ -532,21 +649,23 @@
     // HOME/AWAY wording and the left/right order on screen follow `leftSide()`, the slot of the visiting team.
     const leftSide = () => (st.userAway ? 1 : 0);
     const slotTeam = side => TEAMS[side === 1 ? st.homeIdx : st.awayIdx];
-    const scoreLine = (sep = ' - ') => { const l = leftSide(); return `${slotTeam(l).code} ${st.score[l]}${sep}${slotTeam(1 - l).code} ${st.score[1 - l]}`; };
+    const scoreLine = (sep = ' - ') => { const l = leftSide(); return `${slotTeam(l).abbr} ${st.score[l]}${sep}${slotTeam(1 - l).abbr} ${st.score[1 - l]}`; };
     function applyTeamKits() {
       [KITS.away, KITS.home].forEach((k, side) => {
-        const t = slotTeam(side), white = st.white[side];
-        k.jersey = white ? [245, 247, 250] : [...t.pri];
-        k.pants = [...t.pants];
-        k.helmet = [...t.hel];
-        k.sock = [...t.pri];
+        const t = slotTeam(side), white = st.white[side], u = t.uni[white ? 'away' : 'home'];
+        k.jersey = [...u.jersey];
+        k.pants = [...u.pants];
+        k.helmet = [...u.helmet];
+        k.num = [...u.number];
+        k.stripe = [...u.stripe];
+        k.edge = [...u.edge];
+        k.sock = white ? [...t.pri] : [...u.jersey];
         k.visor = [...t.sec];
         k.trim = white ? [...t.pri] : [...t.sec];
-        k.num = white ? [...t.pri] : (t.pri[0] + t.pri[1] + t.pri[2] > 600 ? [30, 41, 59] : [248, 250, 252]);
       });
       const l = leftSide(), a = slotTeam(l), h = slotTeam(1 - l);
-      $('awayCode').textContent = a.code;
-      $('homeCode').textContent = h.code;
+      $('awayCode').textContent = a.abbr;
+      $('homeCode').textContent = h.abbr;
       $('awayDot').style.background = `rgb(${a.pri})`;
       $('homeDot').style.background = `rgb(${h.pri})`;
       fieldDirty = true;
@@ -589,7 +708,7 @@
     };
     let myBooks = {};
     try { myBooks = JSON.parse(localStorage.getItem('fv_books')) || {}; } catch (e) {}
-    const bookPicks = code => (myBooks[code] || TEAM_BOOKS[code]).map((v, slot) => slot * 8 + v);
+    const bookPicks = code => (myBooks[code] || TEAM_BOOKS[code] || TEAM_BOOKS[TEAMS.find(t => t.code === code).base]).map((v, slot) => slot * 8 + v);
     const PLAYBOOK = [];   // the eight plays of whoever has the ball
     const loadBook = (side, call = 0) => bookPicks(getTeamObj(side).code).forEach((id, i) => PLAYBOOK[i] = makePlay(id, offDir(), call));
 
@@ -1095,7 +1214,7 @@
       css.textContent = '@media (pointer:coarse){#tunePanel label{padding-right:48px;touch-action:pan-y}#tunePanel input[type=range]{pointer-events:none}}#tunePanel .th{grid-column:1/-1;display:block;font:400 12px/1.35 system-ui;color:#b8c2d6;text-transform:none;text-shadow:none;letter-spacing:0;max-width:520px}#tuneBtn{position:fixed;z-index:90;right:8px;bottom:calc(50% + 8px);width:38px;height:38px;border-radius:10px;border:2px solid #fde047;background:rgba(2,6,23,.8);color:#fde047;font-size:20px;padding:0;touch-action:manipulation}' +
         '#tunePanel{position:fixed;left:0;right:0;bottom:0;top:48%;border-top:2px solid #38bdf8;z-index:100;background:#020617;color:#e2e8f0;overflow-y:auto;touch-action:pan-y;padding:0 16px 30px;font:700 12px system-ui}#tunePanel[hidden]{display:none}' +
         '#tunePanel h3{color:#fde047;margin:18px 0 4px;font-size:13px;text-transform:uppercase}#tunePanel label{display:grid;grid-template-columns:1fr auto;gap:0 8px;margin:10px 0;max-width:520px}' +
-        '#tunePanel input{grid-column:1/-1;width:100%;height:30px;accent-color:#38bdf8}#tunePanel .top{position:sticky;top:0;display:flex;gap:8px;background:#020617;padding:6px 0}' +
+        '#tunePanel label{grid-template-columns:38px 1fr 38px}#tunePanel label span{grid-column:1/3}#tunePanel label b{grid-column:3}#tunePanel input{width:100%;height:30px;accent-color:#38bdf8}#tunePanel section[hidden]{display:none}#tunePanel .vrow{margin:6px 0}#tunePanel .top{position:sticky;top:0;display:flex;gap:8px;background:#020617;padding:6px 0}' +
         '#tunePanel button{flex:1;padding:12px;border-radius:8px;border:2px solid #38bdf8;background:#0f172a;color:#fff;font-weight:900}';
       document.head.appendChild(css);
       const btn = document.createElement('button'), panel = document.createElement('div');
@@ -1112,7 +1231,7 @@
         scroll:  v => 'CLASSIC SCROLL: ' + (v ? 'ON' : 'OFF'),
         kickCam: v => 'SPECIAL TEAMS CAMERA: ' + (v ? 'BEHIND KICKER' : 'SAME AS GAMEPLAY'),
         leadBlk: v => 'LEAD BLOCKING: ' + (v ? 'ON' : 'OFF'),
-        autoSw:  v => 'AUTO-SWITCH PLAYER: ' + (v ? 'ON' : 'MANUAL [B]'),
+        autoSw:  v => 'AUTO-SWITCH PLAYER: ' + (v ? 'ON' : 'MANUAL [' + btnName('B') + ']'),
         slowmo: v => 'TACKLE SLOW MOTION: ' + (v ? 'ON' : 'OFF'),
         hpContact: v => 'CONTACT USES: ' + (v ? 'HITTING POWER' : 'RUSHING POWER'),
         allOut: v => 'ALL-OUT RUSH ON EXACT GUESS: ' + (v ? 'ON' : 'OFF'),
@@ -1124,12 +1243,23 @@
         fumCtrl: v => 'FUMBLE SCRAMBLE CONTROL: ' + (v ? 'ON (STEER NEAREST)' : 'CPU SCRAMBLE')
       };
       const draw = () => {
-        panel.innerHTML = '<div class="top"><button type="button" data-a="close">DONE</button><button type="button" data-a="reset">RESET ALL</button></div><h3>Camera style</h3><div style="display:flex;gap:6px">' +
+        const names = ['Camera style', ...TUNE.map(t => t[0])], sec = +panel.dataset.sec || 0;
+        panel.innerHTML = '<div class="top"><button type="button" data-a="close">DONE</button><button type="button" data-a="reset">RESET ALL</button></div><div><select data-sec="1">' +
+          names.map((n, i) => `<option value="${i}"${i === sec ? ' selected' : ''}>${n.toUpperCase()}</option>`).join('') + '</select></div><section><div style="display:flex;gap:6px">' +
           Object.keys(VIEWS).map(n => '<button type="button" data-v="' + n + '">' + n + '</button>').join('') + '</div>' +
-          TUNE.map(([title, ...rows]) => '<h3>' + title + '</h3>' + rows.map(([k, name, min, max, def, step]) =>
+          TUNE.map(([title, ...rows]) => '</section><section>' + rows.map(([k, name, min, max, def, step]) =>
             TOGGLES[k] ? `<button type="button" data-t="${k}" style="width:100%;margin:8px 0">${TOGGLES[k](T[k])}</button><small class="th">${HELP[k] || ''}</small>` : `<label><span>${name}</span><b id="tv_${k}">${+T[k].toFixed(2)}</b><input type="range" id="tr_${k}" data-k="${k}" min="${min}" max="${max}" step="${step || .02}" value="${T[k]}"><small class="th">${HELP[k] || ''}</small></label>`).join('')).join('');
+        panel.innerHTML += '</section>';
+        panel.querySelectorAll('section').forEach((x, i) => x.hidden = i !== sec);
+        makeRow(panel.querySelector('select[data-sec]'), '');
+        for (const el of panel.querySelectorAll('input[type=range]')) for (const [dir, ch] of [[-1, '◀'], [1, '▶']]) {
+          const b = document.createElement('button'); b.type = 'button'; b.className = 'vbtn'; b.textContent = ch;
+          b.addEventListener('click', e => { e.preventDefault(); dir > 0 ? el.stepUp() : el.stepDown(); el.dispatchEvent(new Event('input', { bubbles: true })); });
+          dir < 0 ? el.before(b) : el.after(b);
+        }
       };
       const save = () => { try { localStorage.setItem(TKEY, JSON.stringify(T)); } catch (e) {} };
+      panel.addEventListener('change', e => { if (e.target.dataset.sec) { panel.dataset.sec = e.target.value; draw(); panel.scrollTop = 0; } });
       panel.addEventListener('input', e => { const k = e.target.dataset.k; if (!k) return; T[k] = +e.target.value; document.getElementById('tv_' + k).textContent = +T[k].toFixed(2); save(); });
       panel.addEventListener('click', e => {
         const t = e.target.dataset.t;
@@ -1917,7 +2047,7 @@
       for (const r of [-1, 1]) addEllipsoid3D(hp(r * .112, -.062, .040), .046, .080, .100, yaw, 0, k.helmet, 8, 5);
       const shell = (x, deg, lift) => { const t = deg * Math.PI / 180, q = Math.sqrt(1 - (x / .162) ** 2); return hp(x * (1 + lift / .162), .015 + Math.sin(t) * (.170 * q + lift), -.012 + Math.cos(t) * (.180 * q + lift)); };
       const core = { x: H.x, y: H.y + .015, z: H.z };
-      for (const [x0, x1, col, lift] of [[-.030, .030, k.trim, .006], [-.008, .008, [248, 250, 252], .0085]]) for (let i = 0, n = plFar ? 8 : 24; i < n; i++) {
+      for (const [x0, x1, col, lift] of [[-.030, .030, k.edge || k.trim, .006], [-.008, .008, k.stripe || [248, 250, 252], .0085]]) for (let i = 0, n = plFar ? 8 : 24; i < n; i++) {
         const a = 22 + i * 177.6 / n, b = a + 177.6 / n, xm = (x0 + x1) / 2;
         for (const [l, r] of [[x0, xm], [xm, x1]]) pushQuad3D(shell(l, a, lift), shell(r, a, lift), shell(r, b, lift), shell(l, b, lift), col, core);
       }
@@ -1952,7 +2082,7 @@
           addEllipsoid3D(add(el, out, .012), .048, .058, .052, yaw, 0, isHome ? dark : white, 10, 5);
           // fingers and thumb
           const d = unit(el, ha);
-          for (const o of [-.032, 0, .032]) rod(add(add(ha, out, o), d, .030), add(add(ha, out, o), d, .098), .017, k.glove);
+          for (const [o, len] of [[-.036, .090], [-.012, .102], [.012, .100], [.036, .084]]) rod(add(add(ha, out, o), d, .030), add(add(ha, out, o), d, len), .012, k.glove);
           rod(add(ha, fwd, .030), add(add(ha, fwd, .085), d, .040), .019, k.glove);
           rod(add(add(ha, out, -.04), d, .045), add(add(ha, out, .04), d, .045), .008, dark);
         }
@@ -2412,7 +2542,7 @@
         st.mode = 'kickoff_aim';
         st.kickPhase = 0; st.kickMeter = 0; st.kickDir = 1;
         $('kmSweet').className = 'km-sweet power';
-        $('kmLabel').textContent = 'KICKOFF: PRESS [A] OR TAP FOR POWER';
+        setHint('kmLabel', () => `KICKOFF: ${pressA()} FOR POWER`);
         $('kickMeterBox').classList.add('active');
       } else {
         st.kickPower = 0.78 + Math.random() * 0.16;
@@ -2739,7 +2869,7 @@
       const goalDist = dir > 0 ? (100 - spot) : spot;
       const isGoalToGo = goalDist <= toGo;
       const tm = getTeamObj(st.poss);
-      $('pbSituation').textContent = `${tm.code} BALL • ${ORD[st.down]} & ${isGoalToGo ? 'GOAL' : toGo} ON ${fmtSpot(spot)}`;
+      $('pbSituation').textContent = `${tm.abbr} BALL • ${ORD[st.down]} & ${isGoalToGo ? 'GOAL' : toGo} ON ${fmtSpot(spot)}`;
 
       $('pbLast').textContent = st.lastPlay || '';
       const grid = $('pbGrid'), spec = $('pbSpecial');
@@ -2884,7 +3014,7 @@
         st.mode = kind === 'punt' ? 'punt_aim' : 'fg_aim';
         st.kickPhase = 0; st.kickMeter = 0; st.kickDir = 1;
         $('kmSweet').className = 'km-sweet power';
-        $('kmLabel').textContent = `${kind.toUpperCase()}: PRESS [A] OR TAP FOR POWER`;
+        setHint('kmLabel', () => `${kind.toUpperCase()}: ${pressA()} FOR POWER`);
         $('kickMeterBox').classList.add('active');
       } else {
         st.kickPower = 0.82 + Math.random() * 0.14;
@@ -2913,7 +3043,7 @@
       const picking = !st.cpuOnly && st.poss === 0;   // on defense you get time to choose your man
       st.mode = 'cadence'; st.cadenceT = picking ? T.comHike : 0.85; st.cadenceStep = 0;
       // the cadence calls are drawn over the QB (drawSnapCall); the banner is only the defender prompt
-      $('cadenceBanner').textContent = '[A] / [B] SWITCH DEFENDER';
+      setHint('cadenceBanner', () => `${btnName('A')} / ${btnName('B')} SWITCH DEFENDER`);
       $('cadenceBanner').classList.toggle('active', picking);
       st.hikeAt = 0;
       tone(320, 320, 0.08, 'square', 0.10);
@@ -3044,7 +3174,7 @@
 
     function markTurnover(who, z, hero) {
       st.hero = hero || null;
-      st.mark = { x: who.x, z: Math.max(0, Math.min(100, z)), code: getTeamObj(st.poss).code };
+      st.mark = { x: who.x, z: Math.max(0, Math.min(100, z)), code: getTeamObj(st.poss).abbr };
       if (hero) { hero.commit = false; hero.stun = 0; hero.eng = null; hero.blk = false; ball.state = 'picked'; }
     }
 
@@ -3091,14 +3221,14 @@
       if (opts.touchback) {
         const tbSpot = dir > 0 ? 20 : 80;
         setNext(tbSpot);
-        showPlayBanner('TOUCHBACK', 'TOUCHBACK!', `${getTeamObj(st.poss).code} 1ST & 10 AT ${fmtSpot(tbSpot)}`, 2.35, () => openPlayCalling(tbSpot, true));
+        showPlayBanner('TOUCHBACK', 'TOUCHBACK!', `${getTeamObj(st.poss).abbr} 1ST & 10 AT ${fmtSpot(tbSpot)}`, 2.35, () => openPlayCalling(tbSpot, true));
         return;
       }
 
       if (opts.turnover) {
         const safeSpot = Math.max(1, Math.min(99, clampedZ));
         setNext(safeSpot);
-        showPlayBanner(reason, 'TURNOVER!', `${getTeamObj(st.poss).code} 1ST & 10 AT ${fmtSpot(safeSpot)}`, 2.65, () => openPlayCalling(safeSpot, true));
+        showPlayBanner(reason, 'TURNOVER!', `${getTeamObj(st.poss).abbr} 1ST & 10 AT ${fmtSpot(safeSpot)}`, 2.65, () => openPlayCalling(safeSpot, true));
         return;
       }
 
@@ -3106,7 +3236,7 @@
         const defTeam = 1 - st.poss;
         st.score[defTeam] += 2;
         st.next = { kickoff: true };
-        showPlayBanner('SAFETY • +2 POINTS', 'SAFETY!', `${getTeamObj(defTeam).code} SCORES 2 • FREE KICK`, 2.6, () => { if (st.qtr === 5) { finishGame(); return; } setupKickoff(st.poss); });
+        showPlayBanner('SAFETY • +2 POINTS', 'SAFETY!', `${getTeamObj(defTeam).abbr} SCORES 2 • FREE KICK`, 2.6, () => { if (st.qtr === 5) { finishGame(); return; } setupKickoff(st.poss); });
         return;
       }
 
@@ -3128,7 +3258,7 @@
       if (st.kickType === 'kickoff' || st.kickType === 'punt') {
         const spot1 = Math.max(1, Math.min(99, clampedZ));
         setNext(spot1);
-        showPlayBanner(`${reason} • RETURN`, '1ST & 10', `${getTeamObj(st.poss).code} BALL ON ${fmtSpot(spot1)}`, 2.45, () => openPlayCalling(spot1, true));
+        showPlayBanner(`${reason} • RETURN`, '1ST & 10', `${getTeamObj(st.poss).abbr} BALL ON ${fmtSpot(spot1)}`, 2.45, () => openPlayCalling(spot1, true));
         return;
       }
 
@@ -3154,7 +3284,7 @@
         st.poss = 1 - st.poss;
         markTurnover(run, clampedZ);
         setNext(clampedZ);
-        showPlayBanner('4TH DOWN STOP', 'TURNOVER ON DOWNS!', `${getTeamObj(st.poss).code} 1ST & 10 AT ${fmtSpot(clampedZ)}`, 2.60, () => openPlayCalling(clampedZ, true));
+        showPlayBanner('4TH DOWN STOP', 'TURNOVER ON DOWNS!', `${getTeamObj(st.poss).abbr} 1ST & 10 AT ${fmtSpot(clampedZ)}`, 2.60, () => openPlayCalling(clampedZ, true));
       }
     }
 
@@ -3428,7 +3558,7 @@
             } else {
               tone(150, 80, 0.3, 'sawtooth', 0.2);
               if (ball.kind === 'pat') st.next = { kickoff: true }; else setNext(Math.max(20, Math.min(80, st.losZ)), 1, undefined, 1 - st.poss);
-              showPlayBanner(`${ball.kind.toUpperCase()} MISSED`, 'NO GOOD!', ball.kind === 'pat' ? 'KICKOFF NEXT' : `${getTeamObj(1 - st.poss).code} BALL AT SPOT`, 2.45, () => {
+              showPlayBanner(`${ball.kind.toUpperCase()} MISSED`, 'NO GOOD!', ball.kind === 'pat' ? 'KICKOFF NEXT' : `${getTeamObj(1 - st.poss).abbr} BALL AT SPOT`, 2.45, () => {
                 if (ball.kind === 'pat') setupKickoff(st.poss);
                 else { st.poss = 1 - st.poss; openPlayCalling(Math.max(20, Math.min(80, st.losZ)), true); }
               });
@@ -3444,14 +3574,14 @@
             const spot = Math.max(1, Math.min(99, ball.z));
             Object.assign(ball, { state: 'loose', vx: Math.sign(ball.x) * 2, vy: 1.8, vz: -retDir * 2, spin: 8 });
             setNext(spot);
-            showPlayBanner('KICKOFF', 'OUT OF BOUNDS', `${getTeamObj(recTeam).code} 1ST & 10 AT ${fmtSpot(spot)}`, 2.35, () => openPlayCalling(spot, true));
+            showPlayBanner('KICKOFF', 'OUT OF BOUNDS', `${getTeamObj(recTeam).abbr} 1ST & 10 AT ${fmtSpot(spot)}`, 2.35, () => openPlayCalling(spot, true));
             return;
           }
           if (outOfBoundsKick && ball.kind === 'kickoff') {
             const obSpot = dirFor(recTeam) > 0 ? 40 : 60;
             Object.assign(ball, { state: 'loose', vx: Math.sign(ball.x) * 2, vy: 1.8, vz: -retDir * 2, spin: 8 });
             setNext(obSpot);
-            showPlayBanner('KICKOFF OUT OF BOUNDS', 'PENALTY • 40 YD LINE!', `${getTeamObj(recTeam).code} 1ST & 10 AT ${fmtSpot(obSpot)}`, 2.35, () => openPlayCalling(obSpot, true));
+            showPlayBanner('KICKOFF OUT OF BOUNDS', 'PENALTY • 40 YD LINE!', `${getTeamObj(recTeam).abbr} 1ST & 10 AT ${fmtSpot(obSpot)}`, 2.35, () => openPlayCalling(obSpot, true));
             return;
           }
           const intoEZ = dirFor(recTeam) > 0 ? ball.z <= 0 : ball.z >= 100;
@@ -3557,9 +3687,9 @@
         if (st.repTotal < 900) {
           const pct = Math.max(0, Math.min(1, st.repTimer / st.repTotal));
           $('repProgFill').style.transform = `scaleX(${pct})`;
-          if (elapsed > 0.75) $('repHint').textContent = 'TAP OR PRESS [A] TO CONTINUE';
+          if (elapsed > 0.75) $('repHint').textContent = `${pressA()} TO CONTINUE`;
         } else if (st.repTotal > 1e6 && elapsed > 0.75) {
-          $('repHint').textContent = 'TAP OR PRESS [A] TO CONTINUE';
+          $('repHint').textContent = `${pressA()} TO CONTINUE`;
           $('repProgFill').style.transform = 'scaleX(0)';
         }
         if (st.repTimer <= 0 && st.nextAction) {
@@ -4435,7 +4565,7 @@
           st.kickPower = 0.45 + st.kickMeter * 0.55;
           st.kickPhase = 1; st.kickMeter = 0.5; st.kickDir = 1;
           $('kmSweet').className = 'km-sweet';
-          $('kmLabel').textContent = 'PRESS [A] OR TAP FOR ACCURACY';
+          setHint('kmLabel', () => `${pressA()} FOR ACCURACY`);
           tone(520, 680, 0.08, 'square', 0.14);
         } else {
           st.kickAim = (st.kickMeter - 0.5) * 1.4;
@@ -4565,8 +4695,8 @@
       ctx.fillStyle = '#4ade80'; ctx.fillRect(at.x - 23, at.y - 2, 46 * mine, 4);
       if (performance.now() % 240 < 160) {
         ctx.font = 'italic 900 11px K64, system-ui, sans-serif'; ctx.textAlign = 'center';
-        ctx.lineWidth = 3; ctx.strokeStyle = '#0f172a'; ctx.strokeText('MASH A', at.x, at.y - 8);
-        ctx.fillStyle = '#fef08a'; ctx.fillText('MASH A', at.x, at.y - 8);
+        ctx.lineWidth = 3; ctx.strokeStyle = '#0f172a'; ctx.strokeText(`MASH ${btnName('A')}`, at.x, at.y - 8);
+        ctx.fillStyle = '#fef08a'; ctx.fillText(`MASH ${btnName('A')}`, at.x, at.y - 8);
       }
       ctx.restore();
     }
@@ -4655,24 +4785,22 @@
       if (gl && prog && !$('scrTeams').hidden) portraits();
       spawnScrimmage(35, 0);
     };
-    const portraits = () => {
-      const cw = cvs.width, ch = cvs.height;
-      for (const [id, side] of [['awayPic', leftSide()], ['homePic', 1 - leftSide()]]) {
-        const isHome = side === 1, team = slotTeam(side);
-        const pic = $(id), aspect = pic.width / pic.height, h = Math.min(ch, cw / aspect), w = h * aspect;
-        solid.n = 0; target = solid;
-        buildPolygonPlayer(getPose({ x: 0, z: 60, vx: 0, vz: 0, h: Math.PI + (isHome ? -.45 : .45), stride: 0, src: {} }), { isHome, num: team.roster[0].num, pos: 'QB', close: true });
-        const bg = team.pri.map(v => (v * .35 + 40) / 255), f = h * 3 / 1.5;   // about 1.5 yds of man fills the card
-        gl.viewport(0, 0, cw, ch); gl.clearColor(bg[0], bg[1], bg[2], 1); gl.enable(gl.DEPTH_TEST); gl.disable(gl.BLEND);
-        gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.useProgram(prog);
-        gl.uniform3f(loc.cam, 0, 1.75, 57); gl.uniform2f(loc.tgt, 0, 60); gl.uniform2f(loc.yaw, 1, 0); gl.uniform2f(loc.pit, 1, 0); gl.uniform2f(loc.shake, 0, 0);
-        gl.uniform4f(loc.lens, f / (cw * .5), f / (ch * .5), 0, 0);
-        draw(dynBuf, solid, true);
-        const c = pic.getContext('2d'); c.clearRect(0, 0, pic.width, pic.height);
-        c.drawImage(cvs, (cw - w) / 2, (ch - h) / 2, w, h, 0, 0, pic.width, pic.height);
-      }
+    const drawPortrait = (id, side, num) => {
+      const isHome = side === 1, team = slotTeam(side);
+      const pic = $(id), cw = cvs.width, ch = cvs.height, aspect = pic.width / pic.height, h = Math.min(ch, cw / aspect), w = h * aspect;
+      solid.n = 0; target = solid;
+      buildPolygonPlayer(getPose({ x: 0, z: 60, vx: 0, vz: 0, h: Math.PI + (isHome ? -.45 : .45), stride: 0, src: {} }), { isHome, num: num ?? (team.roster.find(p => p.pos === 'QB') || team.roster[0]).num, pos: 'QB', close: true });
+      const bg = team.pri.map(v => (v * .35 + 40) / 255), f = h * 3 / 1.5;   // about 1.5 yds of man fills the card
+      gl.viewport(0, 0, cw, ch); gl.clearColor(bg[0], bg[1], bg[2], 1); gl.enable(gl.DEPTH_TEST); gl.disable(gl.BLEND);
+      gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.useProgram(prog);
+      gl.uniform3f(loc.cam, 0, 1.75, 57); gl.uniform2f(loc.tgt, 0, 60); gl.uniform2f(loc.yaw, 1, 0); gl.uniform2f(loc.pit, 1, 0); gl.uniform2f(loc.shake, 0, 0);
+      gl.uniform4f(loc.lens, f / (cw * .5), f / (ch * .5), 0, 0);
+      draw(dynBuf, solid, true);
+      const c = pic.getContext('2d'); c.clearRect(0, 0, pic.width, pic.height);
+      c.drawImage(cvs, (cw - w) / 2, (ch - h) / 2, w, h, 0, 0, pic.width, pic.height);
       solid.n = 0;
     };
+    const portraits = () => { drawPortrait('awayPic', leftSide()); drawPortrait('homePic', 1 - leftSide()); };
     const menuCamera = () => {
       const dir = offDir(), lens = Math.min(vw.h * .95, vw.w * 1.7);
       Object.assign(cam, { x: Math.sin(performance.now() * .00012) * 5, y: 3.8, z: 35 - dir * 14, yaw: dir > 0 ? 0 : Math.PI, pitch: -.13, hor: .5, zoom: lens * 420 / (cam.fov * lensW()), tx: 0, tz: 35 });
@@ -5037,7 +5165,7 @@
         ctx.lineWidth = 3; ctx.strokeStyle = '#0a1240'; ctx.strokeText(t, p.x, ly); ctx.fillStyle = col; ctx.fillText(t, p.x, ly);
       };
       line(text, y - (waiting ? 13 : 0), hike ? '#ffc61a' : '#ffffff');
-      if (waiting) line('PRESS A', y, '#ffc61a');
+      if (waiting) line(hintIn.kind === 'touch' ? 'PRESS A' : `PRESS ${btnName('A')}`, y, '#ffc61a');
       ctx.restore();
     }
 
@@ -5186,6 +5314,9 @@
       renderTeamCards();
     };
     for (const card of ['away', 'home']) {
+      const name = $(card + 'City').parentElement; name.dataset.nav = card + 'Team'; name.step = dir => stepTeam(card, dir);
+      for (const a of ['Prev', 'Next']) $(card + a).classList.add('vbtn');
+      $(card + 'Kit').step = () => { const side = card === 'away' ? leftSide() : 1 - leftSide(); st.white[side] = !st.white[side]; renderTeamCards(); };
       bindTap($(card + 'Prev'), () => stepTeam(card, -1));
       bindTap($(card + 'Next'), () => stepTeam(card, 1));
       bindTap($(card + 'Kit'), () => { const side = card === 'away' ? leftSide() : 1 - leftSide(); st.white[side] = !st.white[side]; renderTeamCards(); });
@@ -5198,6 +5329,12 @@
       st.playClockOpt = st.playClockOpt === 25 ? 40 : (st.playClockOpt === 40 ? 0 : 25);
       $('btnPlayClockOpt').textContent = st.playClockOpt ? `PLAY CLOCK: ${st.playClockOpt} SEC` : 'PLAY CLOCK: OFF';
     });
+    const cycle = (list, cur, dir) => list[(list.indexOf(cur) + dir + list.length) % list.length];
+    $('btnModeToggle').step = () => { st.cpuOnly = !st.cpuOnly; renderTeamCards(); };
+    $('btnSide').step = () => { st.userAway = !st.userAway; [st.awayIdx, st.homeIdx] = [st.homeIdx, st.awayIdx]; st.white.reverse(); renderTeamCards(); };
+    $('btnQtrLen').step = dir => { st.qtrLen = cycle([60, 180, 300], st.qtrLen, dir); renderTeamCards(); };
+    $('btnPlayClockOpt').step = dir => { st.playClockOpt = cycle([0, 25, 40], st.playClockOpt || 0, dir); $('btnPlayClockOpt').textContent = st.playClockOpt ? `PLAY CLOCK: ${st.playClockOpt} SEC` : 'PLAY CLOCK: OFF'; };
+    for (const id of ['btnModeToggle', 'btnSide', 'btnQtrLen', 'btnPlayClockOpt']) $(id).classList.add('cyc');
     bindTap($('btnStart'), startNewGame);
     bindTap($('btnExhibition'), () => titleScreen('teams'));
     bindTap($('btnTitleBack'), () => titleScreen('main'));
@@ -5238,8 +5375,8 @@
     const touchCapable = (navigator.maxTouchPoints || 0) > 0 || window.matchMedia('(pointer: coarse)').matches;
     let touchVisible = touchCapable, padInput = false;
     const usePad = v => { if (padInput !== v) { padInput = v; syncTouchBtn(); } };
-    window.addEventListener('keydown', () => usePad(true), true);
-    window.addEventListener('pointerdown', e => { if (e.pointerType === 'touch') usePad(false); }, true);
+    window.addEventListener('keydown', () => { usePad(true); setInputKind('keys'); }, true);
+    window.addEventListener('pointerdown', e => { if (e.pointerType === 'touch') { usePad(false); setInputKind('touch'); } else if (e.pointerType === 'mouse') setInputKind('keys'); }, true);
     const syncTouchBtn = () => {
       root.classList.toggle('notouch', !touchVisible || padInput);
       const b = $('btnTouch'); b.hidden = !touchCapable;
@@ -5321,12 +5458,12 @@
 
     const statsHtml = () => {
       if (!st.box) return '<h2>GAME STATS</h2><p>No game played yet.</p>';
-      const all = Object.values(st.box.p), sides = [leftSide(), 1 - leftSide()].map(i => slotTeam(i).code), n = v => v || 0;
+      const all = Object.values(st.box.p), order = [leftSide(), 1 - leftSide()], sides = order.map(i => slotTeam(i).abbr), n = v => v || 0;
       const sum = (t, k) => all.reduce((a, l) => a + (l.team === t ? n(l[k]) : 0), 0);
       const grid = (title, head, rows) => !rows.length ? '' : `<h3>${title}</h3><div class="tm-scroll"><table><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr>` +
         rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('') + '</table></div>';
-      const both = f => [f(0), f(1)];
-      let html = `<h2>${sides[0]} ${st.score[0]} - ${sides[1]} ${st.score[1]}</h2>` + grid('TEAM', ['', sides[0], sides[1]], [
+      const both = f => order.map(f);   // columns in the same visitor, home order as the headings
+      let html = `<h2>${scoreLine()}</h2>` + grid('TEAM', ['', sides[0], sides[1]], [
         ['First downs', ...both(t => st.box.t[t].fd)],
         ['Total yards', ...both(t => sum(t, 'yd') + sum(t, 'pyd') - sum(t, 'sky'))],
         ['Rushing yards', ...both(t => sum(t, 'yd'))],
@@ -5336,8 +5473,8 @@
         ['Sacks made', ...both(t => sum(t, 'sk'))]
       ]);
       const cat = (title, key, cols) => {
-        const list = all.filter(l => key.some(k => n(l[k]))).sort((a, b) => a.team - b.team || n(b[key[0]]) - n(a[key[0]]));
-        return grid(title, ['Team', 'Player', ...cols.map(c => c[0])], list.map(l => [sides[l.team], `${l.name} #${l.num}`, ...cols.map(c => c[1](l))]));
+        const list = all.filter(l => key.some(k => n(l[k]))).sort((a, b) => order.indexOf(a.team) - order.indexOf(b.team) || n(b[key[0]]) - n(a[key[0]]));
+        return grid(title, ['Team', 'Player', ...cols.map(c => c[0])], list.map(l => [slotTeam(l.team).abbr, `${l.name} #${l.num}`, ...cols.map(c => c[1](l))]));
       };
       const col = (h, k) => [h, l => n(l[k])];
       html += cat('PASSING', ['att'], [['C/ATT', l => n(l.cmp) + '/' + n(l.att)], col('YDS', 'pyd'), col('TD', 'ptd'), col('INT', 'pint'), col('SACKED', 'skd')]);
@@ -5362,7 +5499,7 @@
     const showRoster = i => {
       const t = TEAMS[i], groups = [['QUARTERBACKS', /^QB/, ['ps', 'pc']], ['RUNNING BACKS', /^(RB|FB)/, ['rec', 'bc']], ['RECEIVERS AND TIGHT ENDS', /^(WR|TE)/, ['rec', 'bc']],
         ['OFFENSIVE LINE', /^(OL|C$|LG|RG|LT|RT)/, []], ['DEFENSIVE LINE', /^DL/, ['rec']], ['LINEBACKERS', /^LB/, ['rec']], ['DEFENSIVE BACKS', /^DB/, ['rec']], ['KICKING', /^(K|P)$/, []]];
-      const base = new Set(['pos', 'num', 'name', 'rs', 'rp', 'ms', 'hp', 'ps', 'pc', 'rec', 'bc']);
+      const base = new Set(['pos', 'num', 'name', 'rs', 'rp', 'ms', 'hp', 'ps', 'pc', 'rec', 'bc', 'skin']);
       const seen = new Set();
       const table = (title, list, mid) => {
         if (!list.length) return '';
@@ -5375,7 +5512,7 @@
       for (const [title, re, mid] of groups) { const list = t.roster.filter(p => re.test(p.pos)); list.forEach(p => seen.add(p)); html += table(title, list, mid); }
       html += table('OTHERS', t.roster.filter(p => !seen.has(p)), []);
       $('tmBody').innerHTML = html + '<p style="color:#94a3b8;font-size:12px">RS running speed, RP rushing power, MS maximum speed, HP hitting power, PS passing speed, PC pass control, ACC accuracy, REC receptions, BC ball control, INT interceptions. Higher is better.</p>';
-      $('tmSelect').value = i; showBook(i);
+      $('tmSelect').value = i; $('tmSelect').show(); showBook(i); setTmTab(tmTab);
     };
     let teamWasPaused = false;
     const refreshCards = () => {
@@ -5389,9 +5526,10 @@
     const showBook = i => {
       const code = TEAMS[i].code, ids = bookPicks(code), box = $('tmBook');
       box.innerHTML = '<h3>PLAYBOOK</h3><div class="bk-grid">' + ids.map((id, s) =>
-        `<label class="bk"><span>${s < 4 ? 'RUN ' + (s + 1) : 'PASS ' + (s - 3)}</span><canvas></canvas><select data-slot="${s}">` +
+        `<div class="bk"><span>${s < 4 ? 'RUN ' + (s + 1) : 'PASS ' + (s - 3)}</span><canvas></canvas><select data-slot="${s}">` +
         PLAY_NAMES.slice(s * 8, s * 8 + 8).map((n, v) => `<option value="${v}"${s * 8 + v === id ? ' selected' : ''}>${n}</option>`).join('') +
-        '</select></label>').join('') + '</div><button type="button" class="m-btn" id="bkReset">TECMO DEFAULT PLAYS</button>';
+        '</select></div>').join('') + '</div><button type="button" class="m-btn" id="bkReset">TECMO DEFAULT PLAYS</button>';
+      for (const sel of box.querySelectorAll('select')) makeRow(sel, '');
       const save = () => { try { localStorage.setItem('fv_books', JSON.stringify(myBooks)); } catch (e) {} };
       box.querySelectorAll('canvas').forEach((c, s) => drawPlayDiagram(c, makePlay(ids[s], offDir())));
       box.querySelectorAll('select').forEach(sel => sel.addEventListener('change', () => {
@@ -5400,6 +5538,166 @@
       }));
       bindTap(box.querySelector('#bkReset'), () => { delete myBooks[code]; save(); showBook(i); });
     };
+    const RATING_STEPS = [6, 13, 19, 25, 31, 38, 44, 50, 56, 63, 69, 75, 81, 88, 94, 100];
+    const SWATCHES = ['f8fafc', '94a3b8', '475569', '0f172a', '6b1d2a', 'aa0000', 'dc2626', 'f97316', 'f59e0b', 'facc15', 'b3995d', '7c4a1e',
+      '14532d', '16a34a', '84cc16', '008e97', '0d9488', '38bdf8', '2563eb', '00338d', '0b1f4d', '4c1d95', '7c3aed', 'db2777'].map(h => [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16)));
+    const ed = { team: 0, set: 'home', part: 'jersey', player: 0, tab: 'team', wasPaused: false };
+    const ED_TABS = ['team', 'uniform', 'players'], PARTS = [['helmet', 'HELMET'], ['stripe', 'STRIPE'], ['edge', 'STRIPE EDGE'], ['jersey', 'JERSEY'], ['pants', 'PANTS'], ['number', 'NUMBERS']];
+    const setEdTab = tab => {
+      ed.tab = tab;
+      for (const el of $('editModal').querySelectorAll('[data-tab]')) if (el.tagName === 'BUTTON') el.classList.toggle('on', el.dataset.tab === tab); else el.hidden = el.dataset.tab !== tab;
+      $('editModal').querySelector('.ed-body').scrollTop = 0; edPreview();
+    };
+    const cleanText = v => v.replace(/[<>&"]/g, '').toUpperCase();
+    const saveTeam = () => {
+      const t = TEAMS[ed.team];
+      useTeam(t, pickTeam(t));
+      myTeams[t.code] = pickTeam(t);
+      storeTeams();
+    };
+    const edPreview = () => {
+      if (!gl || !prog) return;
+      const was = [st.homeIdx, st.white[1]];
+      st.homeIdx = ed.team; st.white[1] = ed.set === 'away'; applyTeamKits();
+      drawPortrait('edPic', 1, TEAMS[ed.team].roster[ed.player].num);
+      [st.homeIdx, st.white[1]] = was; applyTeamKits();
+    };
+    const hslToRgb = (h, s, l) => [0, 8, 4].map(n => { const k = (n + h / 30) % 12; return Math.round(255 * (l - s * Math.min(l, 1 - l) * Math.max(-1, Math.min(k - 3, 9 - k, 1)))); });
+    const rgbToHsl = ([r, g, b]) => {
+      const max = Math.max(r, g, b) / 255, min = Math.min(r, g, b) / 255, l = (max + min) / 2, d = max - min;
+      const h = !d ? 0 : max === r / 255 ? ((g - b) / 255 / d + 6) % 6 : max === g / 255 ? (b - r) / 255 / d + 2 : (r - g) / 255 / d + 4;
+      return [h * 60, d ? d / (1 - Math.abs(2 * l - 1)) : 0, l];
+    };
+    const hexOf = c => '#' + c.map(v => v.toString(16).padStart(2, '0')).join('');
+    const setColor = (rgb, save, fromSlider) => {
+      TEAMS[ed.team].uni[ed.set][ed.part] = rgb;
+      if (save) saveTeam();
+      edColors(fromSlider);
+    };
+    const edColors = fromSlider => {
+      const u = TEAMS[ed.team].uni[ed.set];
+      // leave the sliders alone while they are being moved, or a grey would lose its hue
+      if (!fromSlider) { const [h, sa, l] = rgbToHsl(u[ed.part]); $('edHue').value = h; $('edSat').value = sa * 100; $('edLum').value = l * 100; }
+      $('edWheel').value = hexOf(u[ed.part]);
+      $('edSet').textContent = `${ed.set.toUpperCase()} UNIFORM ⇄`;
+      $('edPart').value = ed.part; $('edPart').show?.();
+      const stock = SWATCHES.findIndex(c => String(c) === String(u[ed.part])), cur = $('edCur');
+      [...$('edColors').children].forEach((b, i) => b.classList.toggle('on', b === cur ? stock < 0 : i - 1 === stock));
+      cur.hidden = stock >= 0; cur.style.background = `rgb(${u[ed.part]})`;
+      edPreview();
+    };
+    const edFields = () => {
+      const t = TEAMS[ed.team], p = t.roster[ed.player], qb = p.pos === 'QB', kicker = p.pos === 'K' || p.pos === 'P', def = /^(DL|LB|DB)/.test(p.pos);
+      $('edPlayer').innerHTML = t.roster.map((r, i) => `<option value="${i}">${r.pos}  #${r.num}  ${r.name}</option>`).join('');
+      $('edPlayer').value = ed.player;
+      const opts = (list, cur) => list.map(([v, label]) => `<option value="${v}"${v === cur ? ' selected' : ''}>${label}</option>`).join('');
+      const pick = (key, label, list, cur) => `<label>${label}<select data-key="${key}">${opts(list, cur)}</select></label>`;
+      const rate = (key, label) => { const v = p[key] ?? 50; return pick(key, label, [...new Set([...RATING_STEPS, v])].sort((a, b) => a - b).map(n => [n, n]), v); };
+      $('edFields').innerHTML = '<label class="ed-text">NAME<input data-key="name" maxlength="18" autocomplete="off"></label>' +
+        pick('num', 'NUMBER', Array.from({ length: 100 }, (_, n) => [n, n]), p.num) +
+        pick('pos', 'POSITION', teamDefaults[t.base].roster.map(r => [r.pos, r.pos]), p.pos) +
+        pick('skin', 'SKIN', [[0, 'LIGHT'], [1, 'MEDIUM'], [2, 'DARK']], p.skin) +
+        rate('rs', 'RUN SPEED') + rate('ms', 'MAX SPEED') + rate('rp', 'RUSH POWER') + rate('hp', 'HIT POWER') +
+        (qb ? rate('ps', 'PASS SPEED') + rate('pc', 'PASS CONTROL') + rate('acc', 'ACCURACY') : kicker ? rate('ka', 'KICK ABILITY') + rate('bc', 'BALL CONTROL')
+          : rate('rec', def ? 'INTERCEPT' : 'RECEPTIONS') + (def ? rate('qk', 'QUICKNESS') : rate('bc', 'BALL CONTROL')));
+      $('edFields').querySelector('input').value = p.name;
+      for (const sel of $('edFields').querySelectorAll('select')) makeRow(sel, sel.parentElement.firstChild.textContent, !['num', 'pos', 'skin'].includes(sel.dataset.key)).parentElement.replaceWith(sel.parentElement);
+      $('edPlayer').show?.();
+      edPreview();
+    };
+    const edTeam = () => {
+      const t = TEAMS[ed.team];
+      $('edTeam').innerHTML = TEAMS.map((x, i) => `<option value="${i}">${x.city} ${x.name}</option>`).join('');
+      $('edTeam').value = ed.team; $('edCity').value = t.city; $('edName').value = t.name; $('edAbbr').value = t.abbr;
+      ed.armed = false; $('edDelete').textContent = 'DELETE TEAM'; $('edDelete').disabled = TEAMS.length <= 2;
+      $('edRestore').hidden = !myTeams._deleted?.length; $('edReset').hidden = !teamDefaults[t.code];
+      edFields(); edColors(); $('edTeam').show?.();
+    };
+    const toggleEditor = () => {
+      const m = $('editModal');
+      if (!m.hidden) { m.hidden = true; st.paused = ed.wasPaused; st.menuKey = null; return; }
+      ed.wasPaused = st.paused; st.paused = true; inp.keys = {};
+      ed.team = st.homeIdx; ed.player = 0;
+      m.hidden = false; setEdTab('team'); edTeam();
+    };
+    $('edPart').innerHTML = PARTS.map(([v, t]) => `<option value="${v}">${t}</option>`).join('');
+    $('edPart').addEventListener('change', e => { ed.part = e.target.value; edColors(); });
+    $('edTeam').innerHTML = '<option>TEAM</option>';
+    makeRow($('edTeam'), ''); makeRow($('edPlayer'), ''); makeRow($('edPart'), '');
+    for (const b of $('editModal').querySelectorAll('.ed-tabs button')) bindTap(b, () => setEdTab(b.dataset.tab));
+    for (const c of SWATCHES) {
+      const b = document.createElement('button'); b.type = 'button'; b.style.background = `rgb(${c})`; b.setAttribute('aria-label', `Color ${c}`);
+      b.addEventListener('click', () => setColor([...c], true));
+      $('edColors').appendChild(b);
+    }
+    const fromSliders = save => setColor(hslToRgb(+$('edHue').value, $('edSat').value / 100, $('edLum').value / 100), save, true);
+    for (const id of ['edHue', 'edSat', 'edLum']) { $(id).addEventListener('input', () => fromSliders(false)); $(id).addEventListener('change', () => fromSliders(true)); }
+    for (const [type, save] of [['input', false], ['change', true]]) $('edWheel').addEventListener(type, () => setColor([1, 3, 5].map(i => parseInt($('edWheel').value.slice(i, i + 2), 16)), save));
+    const curSwatch = document.createElement('button'); curSwatch.type = 'button'; curSwatch.id = 'edCur'; curSwatch.setAttribute('aria-label', 'Current color');
+    $('edColors').prepend(curSwatch);
+    $('edSet').step = () => { ed.set = ed.set === 'home' ? 'away' : 'home'; edColors(); };
+    bindTap($('edSet'), () => { ed.set = ed.set === 'home' ? 'away' : 'home'; edColors(); });
+    $('edTeam').addEventListener('change', e => { ed.team = +e.target.value; ed.player = 0; edTeam(); });
+    $('edPlayer').addEventListener('change', e => { ed.player = +e.target.value; edFields(); });
+    for (const [id, key] of [['edCity', 'city'], ['edName', 'name'], ['edAbbr', 'abbr']]) $(id).addEventListener('change', e => {
+      const t = TEAMS[ed.team]; t[key] = cleanText(e.target.value).trim() || t[key]; saveTeam(); edTeam();
+    });
+    $('edFields').addEventListener('change', e => {
+      const key = e.target.dataset.key, t = TEAMS[ed.team], p = t.roster[ed.player];
+      if (!key) return;
+      if (key === 'name') p.name = cleanText(e.target.value).trim() || p.name;
+      else if (key === 'num' || key === 'pos') {   // numbers and positions stay one each: taking one trades with its owner
+        const v = key === 'num' ? +e.target.value : e.target.value, other = t.roster.find(r => r !== p && r[key] === v);
+        if (other) other[key] = p[key];
+        p[key] = v;
+      } else p[key] = +e.target.value;
+      saveTeam();
+      const again = document.activeElement === e.target;
+      edFields();
+      if (again) $('edFields').querySelector(`[data-key="${key}"]`)?.focus();
+    });
+    bindTap($('edReset'), () => {
+      const t = TEAMS[ed.team];
+      useTeam(t, teamDefaults[t.code]); delete myTeams[t.code];
+      storeTeams();
+      edTeam();
+    });
+    // the list changed: keep the chosen matchup on the same two teams where they still exist
+    const relist = change => {
+      const home = TEAMS[st.homeIdx], away = TEAMS[st.awayIdx];
+      change();
+      st.homeIdx = Math.max(0, TEAMS.indexOf(home));
+      st.awayIdx = TEAMS.indexOf(away);
+      if (st.awayIdx < 0 || st.awayIdx === st.homeIdx) st.awayIdx = (st.homeIdx + 1) % TEAMS.length;
+      st.box = null; st.menuKey = null;
+    };
+    bindTap($('edNew'), () => {
+      const from = TEAMS[ed.team], t = { code: 'X' + Date.now().toString(36) };
+      useTeam(t, { ...pickTeam(from), city: 'MY CITY', name: 'NEW TEAM', abbr: 'NEW' });
+      relist(() => TEAMS.push(t));
+      ed.team = TEAMS.length - 1; ed.player = 0; saveTeam(); edTeam();
+    });
+    bindTap($('edDelete'), () => {
+      if (TEAMS.length <= 2) return;
+      if (!ed.armed) { ed.armed = true; $('edDelete').textContent = 'TAP AGAIN TO DELETE'; return; }
+      const t = TEAMS[ed.team];
+      if (teamDefaults[t.code]) (myTeams._deleted ||= []).push(t.code); else delete myTeams[t.code];
+      relist(() => TEAMS.splice(ed.team, 1));
+      storeTeams(); ed.team = Math.min(ed.team, TEAMS.length - 1); ed.player = 0; edTeam();
+    });
+    bindTap($('edRestore'), () => {
+      delete myTeams._deleted; storeTeams();
+      relist(() => TEAMS.splice(0, TEAMS.length, ...stockTeams, ...TEAMS.filter(t => !teamDefaults[t.code])));
+      ed.team = 0; ed.player = 0; edTeam();
+    });
+    for (const id of ['btnEditor', 'btnEditClose']) bindTap($(id), toggleEditor);
+    let tmTab = 'book';
+    const setTmTab = tab => {
+      tmTab = tab; $('tmBook').hidden = tab !== 'book'; $('tmBody').hidden = tab !== 'roster';
+      $('tmTabBook').classList.toggle('on', tab === 'book'); $('tmTabRoster').classList.toggle('on', tab === 'roster');
+    };
+    makeRow($('tmSelect'), '');
+    bindTap($('tmTabBook'), () => setTmTab('book')); bindTap($('tmTabRoster'), () => setTmTab('roster'));
     const toggleTeams = () => {
       const m = $('teamModal');
       if (!m.hidden) { m.hidden = true; st.paused = teamWasPaused; refreshCards(); return; }
@@ -5407,7 +5705,7 @@
       $('tmSelect').innerHTML = TEAMS.map((t, i) => `<option value="${i}">${t.city} ${t.name}</option>`).join('');
       $('tmMatch').innerHTML = '';
       for (const i of new Set([st.awayIdx, st.homeIdx])) {
-        const b = document.createElement('button'); b.type = 'button'; b.className = 'm-btn'; b.textContent = TEAMS[i].code; bindTap(b, () => showRoster(i)); $('tmMatch').appendChild(b);
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'm-btn'; b.textContent = TEAMS[i].abbr; bindTap(b, () => showRoster(i)); $('tmMatch').appendChild(b);
       }
       m.hidden = false; showRoster(st.homeIdx); m.scrollTop = 0;
     };
@@ -5453,9 +5751,9 @@
     // Menus by keyboard and controller: arrows / d-pad move, A picks, B backs out, left / right changes a value
     let navEl = null, navIdx = 0, navRoot = null;
     const shown = id => { const m = $(id); return m && !m.hidden ? m : null; };
-    const menuRoot = () => shown('helpModal') || shown('statModal') || shown('teamModal') || shown('tunePanel') ||
+    const menuRoot = () => shown('oskBox') || shown('helpModal') || shown('statModal') || shown('editModal') || shown('teamModal') || shown('tunePanel') ||
       ($('pauseModal').classList.contains('open') ? $('pauseModal') : null) || (st.mode === 'gameover' ? $('goActions') : null) || (st.mode === 'title' ? $('titleOverlay') : null);
-    const navItems = root => [...root.querySelectorAll('button, select, input'), ...(root.id === 'titleOverlay' ? [$('tuneBtn')] : [])].filter(el => el && el.getClientRects().length && !el.disabled);
+    const navItems = root => [...root.querySelectorAll('[data-nav], button:not(.vbtn), select, input:not([type=color])'), ...(root.id === 'titleOverlay' ? [$('tuneBtn')] : [])].filter(el => el && el.getClientRects().length && !el.disabled);
     const navClear = () => { navEl?.classList.remove('nav-focus'); navEl = null; };
     const navSet = el => { if (!el) return; navClear(); navEl = el; el.classList.add('nav-focus'); el.scrollIntoView({ block: 'nearest', inline: 'nearest' }); };
     const navCurrent = root => {
@@ -5469,7 +5767,8 @@
       const root = menuRoot(); if (!root) return;
       const first = !navEl?.classList.contains('nav-focus'), items = navCurrent(root);
       if (first || !navEl) return;
-      if (dx && (navEl.tagName === 'SELECT' || navEl.type === 'range')) {
+      if (dx && navEl.step) { navEl.step(dx); navCurrent(root); return; }
+      if (dx && (navEl.type === 'range' || navEl.tagName === 'SELECT')) {
         if (navEl.tagName === 'SELECT') navEl.selectedIndex = (navEl.selectedIndex + dx + navEl.length) % navEl.length;
         else if (dx > 0) navEl.stepUp(); else navEl.stepDown();
         navEl.dispatchEvent(new Event('input', { bubbles: true })); navEl.dispatchEvent(new Event('change', { bubbles: true }));
@@ -5478,11 +5777,14 @@
       }
       const a = navEl.getBoundingClientRect(), ax = a.x + a.width / 2, ay = a.y + a.height / 2;
       let best = null, cost = 1e9;
-      for (const el of items) {
-        const b = el.getBoundingClientRect(), x = b.x + b.width / 2 - ax, y = b.y + b.height / 2 - ay, ahead = x * dx + y * dy;
-        if (el === navEl || ahead < 4) continue;
-        const c = ahead + 3 * Math.abs(dx ? y : x);
-        if (c < cost) { cost = c; best = el; }
+      const at = items.filter(el => el !== navEl).map(el => { const b = el.getBoundingClientRect(); return { el, x: b.x + b.width / 2 - ax, y: b.y + b.height / 2 - ay }; })
+        .filter(o => o.x * dx + o.y * dy >= 4);
+      // up / down always goes to the very next row, then the closest control in it, so nothing gets skipped
+      const row = dy ? Math.min(...at.map(o => o.y * dy)) + 14 : 1e9;
+      for (const o of at) {
+        if (dy && o.y * dy > row) continue;
+        const c = dy ? Math.abs(o.x) : o.x * dx + 3 * Math.abs(o.y);
+        if (c < cost) { cost = c; best = o.el; }
       }
       if (best) { navSet(best); navIdx = items.indexOf(best); } else if (dy) root.scrollBy(0, dy * 160);   // long tables scroll
     };
@@ -5490,19 +5792,70 @@
       const root = menuRoot(); if (!root) return;
       navCurrent(root);
       if (!navEl) return;
-      if (navEl.tagName === 'SELECT') navMove(1, 0);
+      if (navEl.step && navEl.tagName !== 'BUTTON') { ensureAudio(); navEl.step(1); }
+      else if (navEl.tagName === 'SELECT') navMove(1, 0);
+      else if (navEl.tagName === 'INPUT' && navEl.type === 'text') { if (hintIn.kind === 'pad') openOsk(navEl); else navEl.focus(); }
       else if (navEl.type !== 'range') { ensureAudio(); navEl.click(); }
     };
     const navBack = () => {
-      if (shown('helpModal')) toggleHelp(); else if (shown('statModal')) toggleStats(); else if (shown('teamModal')) toggleTeams();
+      if (shown('oskBox')) closeOsk();
+      else if (shown('helpModal')) toggleHelp(); else if (shown('statModal')) toggleStats(); else if (shown('teamModal')) toggleTeams(); else if (shown('editModal')) toggleEditor();
       else if (shown('tunePanel')) $('tunePanel').querySelector('[data-a="close"]').click();
       else if ($('pauseModal').classList.contains('open')) $('btnResumeGame').click();
       else if (st.mode === 'title' && !$('scrTeams').hidden) titleScreen('main');
+    };
+    let oskFor = null;
+    const closeOsk = () => {
+      $('oskBox').hidden = true;
+      const el = oskFor; oskFor = null;
+      if (el?.isConnected) el.dispatchEvent(new Event('change', { bubbles: true }));
+      // the editor may have redrawn its fields: put the cursor back on the one that was being typed in
+      const back = el?.dataset.key ? $('editModal').querySelector(`input[data-key="${el.dataset.key}"]`) || el : el;
+      if (back) { navRoot = menuRoot(); navSet(back); navIdx = Math.max(0, navItems(navRoot).indexOf(back)); }
+    };
+    const openOsk = input => { oskFor = input; $('oskText').textContent = input.value || ' '; $('oskBox').hidden = false; };
+    for (const ch of [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789.\'-', 'SPACE', 'DEL', 'DONE']) {
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = ch;
+      b.addEventListener('click', () => {
+        if (!oskFor) return;
+        if (ch === 'DONE') { closeOsk(); return; }
+        const v = ch === 'DEL' ? oskFor.value.slice(0, -1) : oskFor.value + (ch === 'SPACE' ? ' ' : ch);
+        oskFor.value = v.slice(0, oskFor.maxLength > 0 ? oskFor.maxLength : 30);
+        $('oskText').textContent = oskFor.value || ' ';
+      });
+      $('oskKeys').appendChild(b);
+    }
+    const menuShoulder = (kind, dir) => {
+      const root = menuRoot(); if (!root) return;
+      if (root.id === 'editModal') {
+        if (kind === 'tab') {   // land on the new tab's first control
+          setEdTab(ED_TABS[(ED_TABS.indexOf(ed.tab) + dir + 3) % 3]);
+          navSet(navItems(root).find(el => el.closest('.ed-body') || el.closest('[data-tab]:not(button)')));
+        }
+        else $(ed.tab === 'players' ? 'edPlayer' : 'edTeam').closest('.vrow')?.step(dir);
+      } else if (root.id === 'teamModal') {
+        if (kind === 'tab') setTmTab(tmTab === 'book' ? 'roster' : 'book'); else $('tmSelect').closest('.vrow')?.step(dir);
+      } else if (root.id === 'tunePanel' && kind === 'tab') root.querySelector('select[data-sec]')?.closest('.vrow').step(dir);
+      else return;
+      navCurrent(root);
+    };
+    // Start finishes the screen you are on
+    const menuStart = () => {
+      const id = menuRoot()?.id;
+      if (id === 'editModal') toggleEditor(); else if (id === 'tunePanel') $('tunePanel').querySelector('[data-a="close"]').click();
+      else if (id === 'teamModal') toggleTeams(); else if (id === 'titleOverlay') { if (!$('scrTeams').hidden) startNewGame(); else navPick(); }
+      else return false;
+      return true;
     };
     const togglePause = () => { if (st.mode !== 'title' && st.mode !== 'gameover') $('btnPause').click(); };
     window.addEventListener('pointerdown', navClear, true);
     window.addEventListener('keydown', e => {
       const c = e.code, root = menuRoot();
+      if (e.target.tagName === 'INPUT' && e.target.type === 'text') {   // typing a name: the game takes no keys
+        e.stopImmediatePropagation();
+        if (c === 'Enter' || c === 'Escape') e.target.blur();
+        return;
+      }
       if (!root) {
         navClear();
         if ((c === 'Escape' || c === 'KeyP') && st.mode !== 'title') { e.preventDefault(); e.stopImmediatePropagation(); if (!e.repeat) togglePause(); }
@@ -5513,20 +5866,26 @@
       else if (c === 'KeyZ' || c === 'Enter' || c === 'Space') { if (!e.repeat) navPick(); }
       else if (c === 'Escape' || c === 'KeyX' || c === 'Backspace' || c === 'KeyP') { if (!e.repeat) navBack(); }
       else if (c === 'KeyH') { if (!e.repeat) toggleHelp(); }
+      else if (c === 'KeyQ' || c === 'KeyE') menuShoulder('tab', c === 'KeyE' ? 1 : -1);
+      else if (c === 'KeyR' || c === 'KeyT') menuShoulder('side', c === 'KeyT' ? 1 : -1);
       else return;
       e.preventDefault(); e.stopImmediatePropagation();
     }, true);
 
     // Gamepad Support
-    let prevPad = {}, padMoveAt = 0;
+    let prevPad = {}, padMoveAt = 0, prevSh = [];
     let prevGpL = false, prevGpR = false, prevGpH = false, prevGpA = false, prevGpB = false, prevGpC = false, prevGpNav = 0;
     const pollGamepad = () => {
       const gp = navigator.getGamepads ? [...navigator.getGamepads()].find(Boolean) : null;
       if (!gp) return;
       const on = i => !!gp.buttons[i]?.pressed, pad = { a: on(0), b: on(1), start: on(9) };
       const was = prevPad; prevPad = pad;
-      if (gp.buttons.some(b => b.pressed) || gp.axes.some(a => Math.abs(a) > 0.55)) usePad(true);
-      if (pad.start && !was.start) { if (st.mode === 'title' && !menuRoot()?.id.endsWith('Modal')) navPick(); else togglePause(); }
+      if (gp.buttons.some(b => b.pressed) || gp.axes.some(a => Math.abs(a) > 0.55)) {
+        usePad(true);
+        hintIn.pad = /054c|playstation|dualsense|dualshock/i.test(gp.id) ? 'ps' : /057e|nintendo|switch|joy-con|pro controller/i.test(gp.id) ? 'nintendo' : 'xbox';
+        setInputKind('pad');
+      }
+      if (pad.start && !was.start && !menuStart()) togglePause();
       const root = menuRoot();
       if (root) {
         const x = (gp.axes[0] < -0.55 || on(14) ? -1 : 0) + (gp.axes[0] > 0.55 || on(15) ? 1 : 0), y = (gp.axes[1] < -0.55 || on(12) ? -1 : 0) + (gp.axes[1] > 0.55 || on(13) ? 1 : 0), now = performance.now();
@@ -5534,6 +5893,9 @@
         else if (now - padMoveAt > 180) { navMove(x, x ? 0 : y); padMoveAt = now; }
         if (pad.a && !was.a) navPick();
         if (pad.b && !was.b) navBack();
+        const sh = [4, 5, 6, 7].map(on);
+        sh.forEach((v, i) => { if (v && !prevSh[i]) menuShoulder(i < 2 ? 'tab' : 'side', i % 2 ? 1 : -1); });
+        prevSh = sh;
         prevGpA = pad.a; prevGpB = pad.b; prevGpH = on(8);   // a press used by a menu doesn't carry into the game
         inp.sx = inp.sz = 0;
         return;
@@ -5572,6 +5934,28 @@
       prevGpA = aNow; prevGpB = bNow; prevGpC = cNow;
     };
 
+    let hintWas = '';
+    const updateHints = () => {
+      const menu = menuRoot(), picking = st.mode === 'pb_off' || st.mode === 'pb_def';
+      let list = [];
+      if (hintIn.kind !== 'touch' && (menu || picking)) {
+        const move = hintIn.kind === 'pad' ? 'D-PAD' : 'ARROWS', adj = menu?.contains(navEl) && (navEl.type === 'range' || !!navEl.step);
+        if (picking && !menu) list = [[move, 'CHOOSE'], [btnName('A'), 'CALL PLAY']];
+        else {
+          list = [[move, 'MOVE']];
+          if (adj) list.push(['◀▶', 'CHANGE']);
+          if (!adj) list.push([btnName('A'), 'SELECT']);
+          const sh = hintIn.kind === 'keys' ? ['Q E', 'R T'] : { xbox: ['LB RB', 'LT RT'], ps: ['L1 R1', 'L2 R2'], nintendo: ['L R', 'ZL ZR'] }[hintIn.pad];
+          if (['editModal', 'teamModal', 'tunePanel'].includes(menu.id)) list.push([sh[0], 'TAB']);
+          if (menu.id === 'editModal') list.push([sh[1], ed.tab === 'players' ? 'PLAYER' : 'TEAM']); else if (menu.id === 'teamModal') list.push([sh[1], 'TEAM']);
+          if (menu.id !== 'goActions' && !(menu.id === 'titleOverlay' && $('scrTeams').hidden)) list.push([btnName('B'), 'BACK']);
+        }
+      }
+      const html = list.map(([k, t]) => `<span><b>${k}</b>${t}</span>`).join('');
+      if (html === hintWas) return;
+      hintWas = html; $('hintBar').innerHTML = html; $('hintBar').hidden = !html; root.classList.toggle('hints', !!html);
+    };
+
     // Main 120Hz Animation Loop
     renderTeamCards();
     applyTeamKits();
@@ -5588,6 +5972,7 @@
       while (physicsAcc >= FIXED_DT - 1e-9) {
         physicsAcc -= FIXED_DT;
         pollGamepad();
+        updateHints();
         update(FIXED_DT); trackMotion(FIXED_DT);
       }
       render();
