@@ -149,9 +149,21 @@
     #editModal #edColors button { aspect-ratio: 1; border: 2px solid #475569; padding: 0; }
     #editModal #edColors button.on { border: 3px solid #fff; outline: 2px solid #fde047; }
     #editModal #edColors button.on::after { content: '✓'; color: #fff; font-weight: 900; text-shadow: 0 0 3px #000, 0 0 3px #000; }
-    #editModal .ed-custom { display: grid; gap: 4px; font-size: 11px; color: #38bdf8; }
-    #editModal .ed-custom label { display: flex; align-items: center; gap: 8px; } #editModal .ed-custom input { flex: 1; }
-    #editModal .ed-custom input[type=range] { padding: 0; border: 0; } #editModal .ed-custom input[type=color] { height: 32px; padding: 2px; }
+    #editModal .ed-clip { display: flex; gap: 4px; } #editModal .ed-clip button { flex: 1; } #editModal .ed-clip button:disabled { opacity: .45; }
+    #editModal .ed-custom { display: grid; grid-template-columns: minmax(96px, 150px) minmax(0, 1fr); gap: 10px; align-items: center; font-size: 11px; color: #38bdf8; }
+    #editModal #edWheel { width: 100%; touch-action: none; cursor: crosshair; }
+    #editModal .ed-custom label { display: flex; flex-direction: column; } #editModal .ed-custom input { width: 100%; padding: 0; border: 0; }
+    /* sideways phones, tablets and TVs: preview and pickers on the left, the tab's controls on the right */
+    @media (min-aspect-ratio: 1/1) {
+      #editModal { display: grid; grid-template-columns: minmax(200px, 300px) minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; column-gap: 12px; max-width: none; }
+      #editModal > * { max-width: none; margin: 0; }
+      #editModal { padding-left: max(10px, calc((100% - 1040px) / 2)); padding-right: max(10px, calc((100% - 1040px) / 2)); }
+      #editModal .ed-tabs { grid-column: 1 / 3; }
+      #editModal .ed-head { grid-column: 1; grid-row: 2; grid-template-columns: minmax(0, 1fr); border-bottom: 0; border-right: 3px solid #ffc61a; padding-right: 10px; overflow-y: auto; align-content: start; }
+      #editModal .ed-head canvas { width: auto; max-width: 100%; height: min(46vh, 300px); justify-self: center; }
+      #editModal .ed-body { grid-column: 2; grid-row: 2; }
+      #editModal > .m-btn { grid-column: 2; }
+    }
     .vrow { display: flex; align-items: center; gap: 6px; background: #131c52; color: #fff; padding: 3px 5px; font-size: 13px; cursor: pointer; flex: none; }
     .vrow .vl { width: 34%; } .vrow .vv { flex: 1; min-width: 0; text-align: center; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
     .vrow select { display: none; }
@@ -267,6 +279,39 @@
       .tc canvas { height: min(36vh, 260px); }
       .mi { font-size: clamp(15px, 4.6vh, 28px); }
     }
+    /* a sideways phone: everything has to fit about 390px of height */
+    @media (min-aspect-ratio: 1/1) and (max-height: 520px) {
+      .tc canvas { height: min(29vh, 150px); }
+      .tc .tm-nav { padding-top: 2px; padding-bottom: 2px; min-height: 0; }
+      #titleOverlay .opt-btn { padding: 5px 6px; font-size: 11px; }
+      #scrTeams .opt-row { display: grid; grid-template-columns: 1fr 1fr; }
+      #gameRoot.hints #scrTeams { padding-bottom: 0; }
+      #editModal .ed-head canvas { height: 31vh !important; }
+      #editModal :is(input, .ed-btn, .ed-tabs button) { padding-top: 6px; padding-bottom: 6px; }
+      #editModal #edWheel { max-width: 120px; }
+    }
+    @media (min-aspect-ratio: 1/1) { #editModal #edColors { grid-template-columns: repeat(13, minmax(0, 1fr)); } }
+    /* KICK OFF must never be pushed off team select: options pair up, and it stays pinned if space still runs out */
+    #scrTeams .opt-row { display: grid; grid-template-columns: 1fr 1fr; }
+    #scrTeams #btnStart { position: sticky; bottom: 0; z-index: 3; flex: none; }
+    @media (max-aspect-ratio: 1/1) and (max-height: 760px) {
+      #scrTeams { gap: 4px; }
+      #scrTeams .bar { margin-top: 0; font-size: 20px; }
+      #scrTeams .tc canvas { height: min(19vh, 150px); }
+      #scrTeams .tc .tm-nav { padding-top: 1px; padding-bottom: 1px; min-height: 0; }
+      #scrTeams .side { gap: 4px; }
+      #scrTeams .opt-btn { padding: 4px 5px; font-size: 11px; }
+      #scrTeams .side .mi { padding-top: 5px; padding-bottom: 5px; font-size: 17px; }
+    }
+    @media (max-aspect-ratio: 1/1) and (max-height: 600px) { #scrTeams .bar { display: none; } #scrTeams .tc canvas { height: 14vh; } }
+    @media (min-aspect-ratio: 1/1) and (max-height: 340px) { #scrTeams .bar { display: none; } }
+    /* options sit beside the field on wide screens, so the camera can still be judged */
+    @media (min-aspect-ratio: 1/1) { #tunePanel { top: 0 !important; left: auto !important; width: min(52%, 560px); border-left: 3px solid var(--gold); } }
+    /* rosters and help stay a readable column instead of stretching or hugging one side */
+    #gameRoot :is(#teamModal, #helpModal, #statModal) > * { max-width: 900px; margin-left: auto; margin-right: auto; }
+    @media (min-aspect-ratio: 1/1) { #teamModal .bk-grid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; } }
+    /* TVs and big monitors: menus are read from across the room */
+    @media (min-width: 1200px) and (min-height: 700px) { #editModal, #teamModal, #helpModal, #statModal, #tunePanel, #pauseModal > *, #scrTeams > * { zoom: 1.3; } }
     /* the rest of the game in the same style: flat colour, square corners, hard shadows */
     #gameRoot .bc-bar, .hbtn { background: var(--navy); border: 0; border-bottom: 3px solid var(--gold); border-radius: 0; box-shadow: 4px 4px 0 rgba(0,0,0,.35); }
     #pauseModal { background: rgba(10,18,64,.93); }
@@ -464,15 +509,16 @@
     <div id="oskBox" hidden><div id="oskText"></div><div id="oskKeys"></div></div>
     <div id="editModal" hidden>
       <div class="ed-tabs"><button type="button" data-tab="team">TEAM</button><button type="button" data-tab="uniform">UNIFORM</button><button type="button" data-tab="players">PLAYERS</button></div>
-      <div class="ed-head"><canvas id="edPic" width="240" height="270"></canvas><div><select id="edTeam" aria-label="Team"></select><div data-tab="players"><select id="edPlayer" aria-label="Player"></select></div><div data-tab="uniform"><button id="edSet" type="button" class="ed-btn"></button><select id="edPart" aria-label="Part"></select></div></div></div>
+      <div class="ed-head"><canvas id="edPic" width="240" height="270"></canvas><div><select id="edTeam" aria-label="Team"></select><div data-tab="players"><select id="edPlayer" aria-label="Player"></select></div></div></div>
       <div class="ed-body">
         <div data-tab="team">
           <label class="ed-text">CITY<input id="edCity" maxlength="16" autocomplete="off"></label><label class="ed-text">NAME<input id="edName" maxlength="16" autocomplete="off"></label><label class="ed-text">SHORT<input id="edAbbr" maxlength="4" autocomplete="off"></label>
           <button id="edNew" type="button" class="ed-btn">NEW TEAM (COPY)</button><button id="edDelete" type="button" class="ed-btn">DELETE TEAM</button><button id="edRestore" type="button" class="ed-btn">RESTORE DELETED</button><button id="edReset" type="button" class="ed-btn">RESET THIS TEAM</button>
         </div>
-        <div data-tab="uniform"><div id="edColors"></div>
-          <div class="ed-custom"><label>HUE<input id="edHue" type="range" min="0" max="360" step="6"></label><label>STRENGTH<input id="edSat" type="range" min="0" max="100" step="5"></label>
-            <label>LIGHTNESS<input id="edLum" type="range" min="0" max="100" step="4"></label><label>ANY COLOR<input id="edWheel" type="color"></label></div></div>
+        <div data-tab="uniform"><button id="edSet" type="button" class="ed-btn"></button><div><select id="edPart" aria-label="Part"></select></div><div id="edColors"></div>
+          <div class="ed-clip"><button id="edCopy" type="button" class="ed-btn">COPY</button><button id="edPaste" type="button" class="ed-btn"><i></i>PASTE</button><button id="edColorReset" type="button" class="ed-btn">RESET COLORS</button></div>
+          <div class="ed-custom"><canvas id="edWheel" width="200" height="200" aria-label="Color wheel"></canvas><div><label>HUE<input id="edHue" type="range" min="0" max="360" step="6"></label>
+            <label>SATURATION<input id="edSat" type="range" min="0" max="100" step="5"></label><label>BRIGHTNESS<input id="edLum" type="range" min="0" max="100" step="4"></label></div></div></div>
         <div data-tab="players" id="edFields"></div>
       </div>
       <button id="btnEditClose" type="button" class="m-btn">SAVE AND CLOSE</button>
@@ -625,7 +671,12 @@
     const storeTeams = () => { try { localStorage.setItem('fv_teams', JSON.stringify(myTeams)); } catch (e) {} };
     const useTeam = (t, data) => {
       Object.assign(t, JSON.parse(JSON.stringify(data)));
-      for (const [set, edge] of [['home', t.sec], ['away', t.uni.home.jersey]]) t.uni[set] = { stripe: [248, 250, 252], edge: [...edge], ...t.uni[set] };
+      const white = [248, 250, 252];
+      for (const set of ['home', 'away']) {
+        const u = t.uni[set], home = set === 'home', main = home ? u.jersey : [...t.pri];
+        t.uni[set] = { stripe: [...white], edge: [...(home ? t.sec : t.uni.home.jersey)], mask: [...white], trim: [...(home ? t.sec : t.pri)], accent: [...white],
+          pstripe: [...(home ? u.jersey : white)], sock: [...main], cleat: home ? [...white] : [15, 23, 42], glove: [...white], ...u };
+      }
       t.pri = [...t.uni.home.jersey];   // menus and end zones follow the home jersey
       t.skin = Object.fromEntries(t.roster.map(p => [p.num, p.skin]));
     };
@@ -659,9 +710,9 @@
         k.num = [...u.number];
         k.stripe = [...u.stripe];
         k.edge = [...u.edge];
-        k.sock = white ? [...t.pri] : [...u.jersey];
+        for (const key of ['mask', 'accent', 'pstripe', 'sock', 'cleat', 'glove']) k[key] = [...u[key]];
         k.visor = [...t.sec];
-        k.trim = white ? [...t.pri] : [...t.sec];
+        k.trim = [...u.trim];
       });
       const l = leftSide(), a = slotTeam(l), h = slotTeam(1 - l);
       $('awayCode').textContent = a.abbr;
@@ -2020,7 +2071,7 @@
         sculptLimb(sh, el, ha, out, side,
           [[0, .092], [.22, .094], [.45, .078], [.7, .076], [1, .054], [1.2, .070], [1.45, .062], [1.75, .041], [2, .036]].map(([u, r]) => [u, r * (u < 1.7 ? B.ar : 1)]),
           [[.2, 10, .022, .18, 1.2], [.64, 90, .026, .17, .75], [.52, -90, .024, .22, .85], [1.0, -90, .010, .08, .7], [1.2, 25, .016, .16, .9], [1.25, -110, .010, .18, .9]],
-          u => u < .42 ? jersey : u < .46 ? k.trim : u < .49 ? W : u >= .72 && u < .77 ? (isHome ? k.trim : DK) : u >= 1.96 ? k.glove : u >= 1.74 ? k.tape : skin, near);
+          u => u < .42 ? jersey : u < .46 ? k.trim : u < .49 ? k.accent || W : u >= .72 && u < .77 ? k.trim : u >= 1.96 ? k.glove : u >= 1.74 ? k.tape : skin, near);
         addEllipsoid3D(ha, .058, .060, .062, yaw, 0, k.glove, near ? 10 : 6, near ? 6 : 3);
       }
 
@@ -2030,9 +2081,9 @@
           [[0, .066], [.1, .090], [.2, .106], [.5, .102], [.8, .078], [1, .068], [1.15, .064], [1.35, .068], [1.55, .058], [1.78, .043], [1.92, .040], [2, .045]].map(([u, r]) => [u, r * (u < 1.75 ? B.lg : 1)]),
           [[.12, -100, .030, .18, .9], [.42, 90, .024, .26, .85], [.5, 15, .014, .26, .8], [.8, 140, .022, .12, .7], [.48, -90, .018, .24, .9], [1.0, 90, .014, .08, .6], [1.30, -105, .034, .15, .85], [1.36, -150, .012, .15, .7], [1.42, 95, -.006, .25, .4]],
           (u, a) => {
-            if (u > .13 && u < 1.05 && Math.abs(a) < .16) return Math.abs(a) < .05 ? (isHome ? k.jersey : W) : k.trim;
+            if (u > .13 && u < 1.05 && Math.abs(a) < .16) return Math.abs(a) < .05 ? k.pstripe || k.jersey : k.trim;
             if (u < 1.1) return k.pants;
-            return (u > 1.17 && u < 1.22) || u > 1.86 ? W : u > 1.26 && u < 1.30 ? k.trim : k.sock;
+            return (u > 1.17 && u < 1.22) || u > 1.86 ? k.accent || W : u > 1.26 && u < 1.30 ? k.trim : k.sock;
           }, near);
         if (!plFar) addArticulatedCleat3D(fo, yaw, toe, pitch, k.cleat, k.trim);
         else { const f = yaw + (toe || 0), sf = Math.sin(f), cf = Math.cos(f); addBonePrism3D({ x: fo.x - sf * .06, y: Math.max(.04, fo.y - .02), z: fo.z - cf * .06 }, { x: fo.x + sf * .19, y: Math.max(.03, fo.y - .03), z: fo.z + cf * .19 }, .066, .048, .050, .034, k.cleat, { x: 0, y: 1, z: 0 }, { sides: 5 }); }
@@ -4785,15 +4836,15 @@
       if (gl && prog && !$('scrTeams').hidden) portraits();
       spawnScrimmage(35, 0);
     };
-    const drawPortrait = (id, side, num) => {
+    const drawPortrait = (id, side, num, full) => {
       const isHome = side === 1, team = slotTeam(side);
       const pic = $(id), cw = cvs.width, ch = cvs.height, aspect = pic.width / pic.height, h = Math.min(ch, cw / aspect), w = h * aspect;
       solid.n = 0; target = solid;
       buildPolygonPlayer(getPose({ x: 0, z: 60, vx: 0, vz: 0, h: Math.PI + (isHome ? -.45 : .45), stride: 0, src: {} }), { isHome, num: num ?? (team.roster.find(p => p.pos === 'QB') || team.roster[0]).num, pos: 'QB', close: true });
-      const bg = team.pri.map(v => (v * .35 + 40) / 255), f = h * 3 / 1.5;   // about 1.5 yds of man fills the card
+      const bg = team.pri.map(v => (v * .35 + 40) / 255), f = h * 3 / (full ? 2.45 : 1.5);   // yards of man that fill the card
       gl.viewport(0, 0, cw, ch); gl.clearColor(bg[0], bg[1], bg[2], 1); gl.enable(gl.DEPTH_TEST); gl.disable(gl.BLEND);
       gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.useProgram(prog);
-      gl.uniform3f(loc.cam, 0, 1.75, 57); gl.uniform2f(loc.tgt, 0, 60); gl.uniform2f(loc.yaw, 1, 0); gl.uniform2f(loc.pit, 1, 0); gl.uniform2f(loc.shake, 0, 0);
+      gl.uniform3f(loc.cam, 0, full ? 1.12 : 1.75, 57); gl.uniform2f(loc.tgt, 0, 60); gl.uniform2f(loc.yaw, 1, 0); gl.uniform2f(loc.pit, 1, 0); gl.uniform2f(loc.shake, 0, 0);
       gl.uniform4f(loc.lens, f / (cw * .5), f / (ch * .5), 0, 0);
       draw(dynBuf, solid, true);
       const c = pic.getContext('2d'); c.clearRect(0, 0, pic.width, pic.height);
@@ -5542,7 +5593,8 @@
     const SWATCHES = ['f8fafc', '94a3b8', '475569', '0f172a', '6b1d2a', 'aa0000', 'dc2626', 'f97316', 'f59e0b', 'facc15', 'b3995d', '7c4a1e',
       '14532d', '16a34a', '84cc16', '008e97', '0d9488', '38bdf8', '2563eb', '00338d', '0b1f4d', '4c1d95', '7c3aed', 'db2777'].map(h => [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16)));
     const ed = { team: 0, set: 'home', part: 'jersey', player: 0, tab: 'team', wasPaused: false };
-    const ED_TABS = ['team', 'uniform', 'players'], PARTS = [['helmet', 'HELMET'], ['stripe', 'STRIPE'], ['edge', 'STRIPE EDGE'], ['jersey', 'JERSEY'], ['pants', 'PANTS'], ['number', 'NUMBERS']];
+    const ED_TABS = ['team', 'uniform', 'players'], PARTS = [['helmet', 'HELMET'], ['stripe', 'HELMET STRIPE'], ['edge', 'STRIPE EDGE'], ['mask', 'FACEMASK'], ['jersey', 'JERSEY'], ['number', 'NUMBERS'],
+      ['trim', 'ACCENT'], ['accent', 'ACCENT 2'], ['glove', 'GLOVES'], ['pants', 'PANTS'], ['pstripe', 'PANTS STRIPE'], ['sock', 'SOCKS'], ['cleat', 'SHOES']];
     const setEdTab = tab => {
       ed.tab = tab;
       for (const el of $('editModal').querySelectorAll('[data-tab]')) if (el.tagName === 'BUTTON') el.classList.toggle('on', el.dataset.tab === tab); else el.hidden = el.dataset.tab !== tab;
@@ -5559,16 +5611,30 @@
       if (!gl || !prog) return;
       const was = [st.homeIdx, st.white[1]];
       st.homeIdx = ed.team; st.white[1] = ed.set === 'away'; applyTeamKits();
-      drawPortrait('edPic', 1, TEAMS[ed.team].roster[ed.player].num);
+      drawPortrait('edPic', 1, TEAMS[ed.team].roster[ed.player].num, ed.tab === 'uniform');
       [st.homeIdx, st.white[1]] = was; applyTeamKits();
     };
-    const hslToRgb = (h, s, l) => [0, 8, 4].map(n => { const k = (n + h / 30) % 12; return Math.round(255 * (l - s * Math.min(l, 1 - l) * Math.max(-1, Math.min(k - 3, 9 - k, 1)))); });
-    const rgbToHsl = ([r, g, b]) => {
-      const max = Math.max(r, g, b) / 255, min = Math.min(r, g, b) / 255, l = (max + min) / 2, d = max - min;
-      const h = !d ? 0 : max === r / 255 ? ((g - b) / 255 / d + 6) % 6 : max === g / 255 ? (b - r) / 255 / d + 2 : (r - g) / 255 / d + 4;
-      return [h * 60, d ? d / (1 - Math.abs(2 * l - 1)) : 0, l];
+    const hsvToRgb = (h, s, v) => [5, 3, 1].map(n => { const k = (n + h / 60) % 6; return Math.round(255 * v * (1 - s * Math.max(0, Math.min(k, 4 - k, 1)))); });
+    const rgbToHsv = ([r, g, b]) => {
+      const max = Math.max(r, g, b), d = max - Math.min(r, g, b);
+      const h = !d ? 0 : max === r ? ((g - b) / d + 6) % 6 : max === g ? (b - r) / d + 2 : (r - g) / d + 4;
+      return [h * 60, max ? d / max : 0, max / 255];
     };
-    const hexOf = c => '#' + c.map(v => v.toString(16).padStart(2, '0')).join('');
+    let wheelArt = null;
+    const drawWheel = () => {
+      const c = $('edWheel').getContext('2d'), R = 100, v = $('edLum').value / 100;
+      if (!wheelArt) {
+        wheelArt = c.createImageData(200, 200);
+        for (let y = 0; y < 200; y++) for (let x = 0; x < 200; x++) {
+          const dx = x - R + .5, dy = y - R + .5, d = Math.hypot(dx, dy) / R;
+          if (d <= 1) wheelArt.data.set([...hsvToRgb((Math.atan2(dy, dx) * 180 / Math.PI + 360) % 360, d, 1), 255], (y * 200 + x) * 4);
+        }
+      }
+      c.putImageData(wheelArt, 0, 0);
+      c.globalCompositeOperation = 'source-atop'; c.fillStyle = `rgba(0,0,0,${1 - v})`; c.fillRect(0, 0, 200, 200); c.globalCompositeOperation = 'source-over';
+      const a = $('edHue').value * Math.PI / 180, d = $('edSat').value / 100 * R;
+      c.beginPath(); c.arc(R + Math.cos(a) * d, R + Math.sin(a) * d, 8, 0, 7); c.lineWidth = 5; c.strokeStyle = '#000'; c.stroke(); c.lineWidth = 2; c.strokeStyle = '#fff'; c.stroke();
+    };
     const setColor = (rgb, save, fromSlider) => {
       TEAMS[ed.team].uni[ed.set][ed.part] = rgb;
       if (save) saveTeam();
@@ -5577,8 +5643,10 @@
     const edColors = fromSlider => {
       const u = TEAMS[ed.team].uni[ed.set];
       // leave the sliders alone while they are being moved, or a grey would lose its hue
-      if (!fromSlider) { const [h, sa, l] = rgbToHsl(u[ed.part]); $('edHue').value = h; $('edSat').value = sa * 100; $('edLum').value = l * 100; }
-      $('edWheel').value = hexOf(u[ed.part]);
+      if (!fromSlider) { const [h, sa, v] = rgbToHsv(u[ed.part]); $('edHue').value = h; $('edSat').value = sa * 100; $('edLum').value = v * 100; }
+      drawWheel();
+      $('edPaste').disabled = !ed.clip; $('edPaste').firstChild.style.background = ed.clip ? `rgb(${ed.clip})` : 'none';
+      ed.resetArmed = false; $('edColorReset').textContent = 'RESET COLORS';
       $('edSet').textContent = `${ed.set.toUpperCase()} UNIFORM ⇄`;
       $('edPart').value = ed.part; $('edPart').show?.();
       const stock = SWATCHES.findIndex(c => String(c) === String(u[ed.part])), cur = $('edCur');
@@ -5630,12 +5698,30 @@
       b.addEventListener('click', () => setColor([...c], true));
       $('edColors').appendChild(b);
     }
-    const fromSliders = save => setColor(hslToRgb(+$('edHue').value, $('edSat').value / 100, $('edLum').value / 100), save, true);
+    const fromSliders = save => setColor(hsvToRgb(+$('edHue').value, $('edSat').value / 100, $('edLum').value / 100), save, true);
     for (const id of ['edHue', 'edSat', 'edLum']) { $(id).addEventListener('input', () => fromSliders(false)); $(id).addEventListener('change', () => fromSliders(true)); }
-    for (const [type, save] of [['input', false], ['change', true]]) $('edWheel').addEventListener(type, () => setColor([1, 3, 5].map(i => parseInt($('edWheel').value.slice(i, i + 2), 16)), save));
+    const onWheel = (e, save) => {
+      const r = $('edWheel').getBoundingClientRect(), dx = (e.clientX - r.x) / r.width * 2 - 1, dy = (e.clientY - r.y) / r.height * 2 - 1;
+      $('edHue').value = (Math.atan2(dy, dx) * 180 / Math.PI + 360) % 360; $('edSat').value = Math.min(1, Math.hypot(dx, dy)) * 100;
+      if (+$('edLum').value < 12) $('edLum').value = 100;   // picking a hue on a black wheel should show it
+      fromSliders(save);
+    };
+    let onDisc = false;
+    $('edWheel').addEventListener('pointerdown', e => { onDisc = true; $('edWheel').setPointerCapture(e.pointerId); onWheel(e, false); });
+    $('edWheel').addEventListener('pointermove', e => { if (onDisc) onWheel(e, false); });
+    for (const ev of ['pointerup', 'pointercancel']) $('edWheel').addEventListener(ev, e => { if (onDisc) { onDisc = false; onWheel(e, true); } });
     const curSwatch = document.createElement('button'); curSwatch.type = 'button'; curSwatch.id = 'edCur'; curSwatch.setAttribute('aria-label', 'Current color');
     $('edColors').prepend(curSwatch);
     $('edSet').step = () => { ed.set = ed.set === 'home' ? 'away' : 'home'; edColors(); };
+    // copy the chosen part's colour, then paste it onto any part, uniform or team
+    bindTap($('edCopy'), () => { ed.clip = [...TEAMS[ed.team].uni[ed.set][ed.part]]; edColors(); });
+    bindTap($('edPaste'), () => { if (ed.clip) setColor([...ed.clip], true); });
+    bindTap($('edColorReset'), () => {   // both uniforms back to how the team shipped; players are left alone
+      if (!ed.resetArmed) { ed.resetArmed = true; $('edColorReset').textContent = 'TAP AGAIN'; return; }
+      const t = TEAMS[ed.team];
+      t.uni = JSON.parse(JSON.stringify(teamDefaults[t.base].uni));
+      saveTeam(); edColors();
+    });
     bindTap($('edSet'), () => { ed.set = ed.set === 'home' ? 'away' : 'home'; edColors(); });
     $('edTeam').addEventListener('change', e => { ed.team = +e.target.value; ed.player = 0; edTeam(); });
     $('edPlayer').addEventListener('change', e => { ed.player = +e.target.value; edFields(); });
